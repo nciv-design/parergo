@@ -1,15 +1,115 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<title>PARERGO weather +</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- 本体の QR コードの飛び先。今は guide ページへ移るだけ（製品ごとの案内を作るときは、このページを差し替える） -->
-<meta http-equiv="refresh" content="0; url=../guide.html">
-<link rel="canonical" href="../guide.html">
-<script>location.replace("../guide.html");</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>weather + | PARERGO™</title>
+    <link rel="stylesheet" href="../css/sanitize.css">
+    <script>
+        var element = document.createElement('link')
+        element.setAttribute('rel', 'stylesheet')
+        element.setAttribute('href', '../css/style.css?ver=' + new Date().getTime())
+        document.getElementsByTagName("head")[0].appendChild(element)
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
 </head>
 <body>
-<p><a href="../guide.html">PARERGO weather + guide</a></p>
+    <!-- 本体の QR コードと取扱説明書の飛び先（https://nciv-design.github.io/parergo/weather-plus/） -->
+
+    <div class="wrapper">
+        <header>
+            <h1><a href="../index.html">PARERGO™</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="../about_electronics.html">about (electronics)</a></li>
+                    <li><a href="../about_art.html">about (art)</a></li>
+                    <li><a href="../lineup.html">line up</a></li>
+                    <li><a href="../guide.html" style="color: red;">guide</a></li>
+                    <li><a href="https://www.instagram.com/nciv.k/"><img class="sns_logo" src="../img/instagram_logo_gray.svg" alt="instagram"></a></li>
+                </ul>
+            </nav>
+        </header>
+        <div class="wrapper2">
+
+            <p><a href="../guide.html">guide</a> / weather +</p>
+            <h2>PARERGO™ weather +</h2>
+            <p>
+                気象庁のデータから、天気と気温を表示する時計です。<br>
+                A clock that shows the weather and temperature from Japan Meteorological Agency data.
+            </p>
+
+            <div style="height: 4rem;"></div>
+            <h2>取扱説明書 | manual</h2>
+            <p>準備中です。 Coming soon.</p>
+
+            <div style="height: 4rem;"></div>
+            <h2>ソフトウェアの更新 | software update</h2>
+            <p>
+                最新のソフトウェア | latest software : <span id="latest">1.1.2</span>
+            </p>
+            <p>
+                本体は Wi-Fi につながっていると、1日に2回、新しいソフトウェアがあるかを確認します。
+                新しいソフトウェアが見つかると、日中と夜（18時から）のそれぞれで最初に操作したときに「NEW SOFTWARE」の窓が出ます。update を選ぶと更新が始まります。
+                設定の software からも、確認と更新ができます。更新中は電源を抜かないでください。
+            </p>
+            <p>
+                When connected to Wi-Fi, the device checks for new software twice a day.
+                If there is new software, a "NEW SOFTWARE" window appears the first time you use the knob in the daytime and again in the evening (from 6 pm). Choose update to install it.
+                You can also check and install from software in the settings. Do not unplug the device while updating.
+            </p>
+
+            <div style="height: 4rem;"></div>
+            <h2>ソースコード | source code</h2>
+            <p>
+                本体のソフトウェアは GNU General Public License v3.0 (GPL-3.0-only) のもとで公開しています。<br>
+                The device software is free software under the GNU General Public License v3.0 (GPL-3.0-only).
+            </p>
+            <p>
+                <a href="source/parergo_weather_plus-1.1.2.zip">☞ parergo_weather_plus-1.1.2.zip</a>
+            </p>
+            <p>
+                このソフトウェアは役に立つことを願って配布していますが、無保証です。詳しくは <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a> をご覧ください。
+                使用しているライブラリとそのライセンスは、ソースコードの先頭に書いてあります。<br>
+                This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY. See the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a> for details.
+                Third-party libraries and their licenses are listed at the top of the source code.
+            </p>
+
+            <div style="height: 4rem;"></div>
+            <h2>気象データ | weather data</h2>
+            <p>
+                出典：気象庁ホームページ（<a href="https://www.jma.go.jp/">https://www.jma.go.jp/</a>）<br>
+                天気予報・アメダス・雨雲のデータを加工して表示しています。
+                地域を選ぶ地図と観測所の一覧は、気象庁の予報区の区域データと地域気象観測所一覧をもとに NCIV が作成しました。
+            </p>
+            <p>
+                Source: Japan Meteorological Agency website (<a href="https://www.jma.go.jp/">https://www.jma.go.jp/</a>).<br>
+                Forecast, AMeDAS and rain radar data are processed for display.
+                The region map and station list were made by NCIV from JMA forecast area data and the AMeDAS station list.
+            </p>
+
+            <div style="height: 4rem;"></div>
+            <h2>連絡先 | contact</h2>
+            <p>お問い合わせはこちらのメールアドレスまで。 For inquiries, please email us.</p>
+            <p>nciv.kohei[＠]gmail.com</p>
+
+            <div style="height: 4rem;"></div>
+        </div>
+
+        <footer>
+            <small>&copy; 2025-2026 NCIV</small>
+        </footer>
+
+    </div>
+
+    <script>
+        // 最新版の番号は firmware/version.txt から読む（読めないときは上の数字のまま）
+        fetch('firmware/version.txt', { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.text() : null; })
+            .then(function (t) { if (t && /^\d+\.\d+\.\d+$/.test(t.trim())) document.getElementById('latest').textContent = t.trim(); })
+            .catch(function () {});
+    </script>
+
 </body>
 </html>
