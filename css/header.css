@@ -1,4 +1,4 @@
-/* 全ページ共通のタイトルとメニュー */
+/* 全ページ共通のタイトルとメニュー、長いページの章立て */
 :root {
     /* 横幅が 1500px を超える画面での、左右の余り */
     --side: max(0px, (100% - 1500px) / 2);
@@ -93,17 +93,98 @@ header li a:hover {
     width: 20px;
 }
 
+/* 章立て。タイトルの下の帯は読み進めても残り、「目次」を押すと開く */
+html:has(.toc) {
+    scroll-padding-top: calc(2vw + 140px);
+}
+.wrapper2:has(> .toc), main:has(> .toc) {
+    margin-top: calc(2vw + 72px);
+}
+.toc {
+    position: sticky;
+    z-index: 1;
+    top: calc(2vw + 72px);
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-bottom: 1px dashed black;
+}
+.toc p {
+    margin: 0;
+    font-weight: bold;
+}
+.toc button {
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: black;
+    font: inherit;
+    font-size: small;
+    letter-spacing: .1rem;
+    cursor: pointer;
+}
+.toc button::after {
+    content: "+";
+    display: inline-block;
+    width: 1.2em;
+    text-align: right;
+}
+.toc:has(:popover-open) button::after {
+    content: "-";
+}
+.toc div {
+    box-sizing: border-box;
+    inset: calc(2vw + 121px) calc(var(--side) + min(5%, 75px)) auto calc(var(--side) + min(23%, 345px));
+    width: auto;
+    max-height: calc(100vh - 2vw - 121px);
+    margin: 0;
+    padding: 12px 0 20px;
+    border: 0;
+    border-bottom: 1px dashed black;
+    background: white;
+}
+.toc div:popover-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.toc a {
+    padding: 10px 0;
+    color: black;
+    font-size: small;
+    line-height: 1.5;
+    letter-spacing: .1rem;
+    text-decoration: none;
+    mix-blend-mode: normal;
+}
+.toc a:hover {
+    text-decoration: underline;
+    text-underline-offset: .3em;
+}
+
 @media (max-width: 700px) {
     header nav {
         padding-top: 100px;
         padding-left: 5%;
+    }
+    .toc {
+        margin-inline: -5vw;
+        padding: 0 5vw;
+    }
+    .toc div {
+        left: 0;
+        right: 0;
+        padding-inline: 5vw;
     }
 }
 @media print {
     header {
         position: static;
     }
-    header details {
+    header details, .toc {
         display: none;
     }
 }

@@ -36,6 +36,15 @@
             </details>
         </header>
         <div class="wrapper2">
+            <nav class="toc" aria-label="目次 | contents">
+                <p>guide</p>
+                <button type="button" popovertarget="toc">目次 | contents</button>
+                <div id="toc" popover onclick="this.hidePopover()">
+                    <a href="#products">製品ガイド | product guides</a>
+                    <a href="#design">設計ガイド | design guide</a>
+                    <a href="#contact">連絡先 | contact</a>
+                </div>
+            </nav>
 
             <h2>ガイド | guide</h2>
             <p>
@@ -44,7 +53,7 @@
             </p>
 
             <div style="height: 4rem;"></div>
-            <h2>製品ガイド | product guides</h2>
+            <h2 id="products">製品ガイド | product guides</h2>
 
             <div class="boxes">
                 <section class="box">
@@ -74,7 +83,7 @@
             </div>
 
             <div style="height: 4rem;"></div>
-            <h2>設計ガイド | design guide</h2>
+            <h2 id="design">設計ガイド | design guide</h2>
 
             <h3>基本の寸法 | basic dimensions</h3>
             <p>
@@ -103,7 +112,7 @@
             <p>詳しい設計ガイドは準備中です。 A detailed design guide is coming soon.</p>
 
             <div style="height: 4rem;"></div>
-            <h2>連絡先 | contact</h2>
+            <h2 id="contact">連絡先 | contact</h2>
             <p>お問い合わせはこちらのメールアドレスまで。 For inquiries, please email us.</p>
             <p>nciv.kohei[＠]gmail.com</p>
 

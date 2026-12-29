@@ -55,7 +55,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}
 
 <main>
 <nav class="toc" aria-label="目次">
-  <p class="name">‘weather +’</p>
+  <p>‘weather +’</p>
   <button type="button" popovertarget="toc">目次</button>
   <div id="toc" popover onclick="this.hidePopover()">
     <a href="#device">1 | こんなデバイス</a>
@@ -71,27 +71,6 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}
 <p class="small">ソフトウェア v1.2.0・2026.12.29 作成</p>
 
 <style>
-/* 章立て。文字と並びは PC もスマホも同じ。PC は左の余白にいつも出し、狭い画面では商品名の帯を押すと開く */
-nav.toc{position:fixed;top:150px;left:var(--side);margin-left:5%;width:min(17%,255px);text-align:left}
-nav.toc .name{margin:0 0 8px;font-weight:700}
-nav.toc button{display:none}
-#toc{position:static;display:flex;flex-direction:column;width:auto;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:visible}
-#toc a{padding:8px 0;font-size:var(--small);line-height:1.5;letter-spacing:.1rem;text-decoration:none}
-#toc a:hover{text-decoration:underline;text-underline-offset:.3em}
-@media(max-width:899px){
-html{scroll-padding-top:calc(2vw + 140px)}
-header nav{padding-left:5%}
-main{margin:calc(2vw + 72px) 5% 40px}
-nav.toc{position:sticky;z-index:1;top:calc(2vw + 72px);left:0;width:auto;margin:0 -5vw 30px;padding:0 5vw;display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-bottom:1px dashed var(--ink)}
-nav.toc .name{margin:0}
-nav.toc button{display:block;min-height:48px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:var(--small);letter-spacing:.1rem;cursor:pointer}
-nav.toc button::after{content:"+";display:inline-block;width:1.2em;text-align:right}
-nav.toc:has(:popover-open) button::after{content:"-"}
-#toc{position:fixed;inset:calc(2vw + 121px) 0 auto;padding:12px 5vw 20px;border-bottom:1px dashed var(--ink)}
-#toc:not(:popover-open){display:none}
-#toc a{padding:12px 0}
-}
-@media print{nav.toc{position:static;width:auto}}
 .lead{margin:20px 0}
 </style>
 <p class="lead">同梱の「クイックガイド」の詳しい版です。画面に出る英語の文言は、本体の表記のまま載せています。画面の画像は、v1.2.0 のソフトウェアで描いた一例です（天気・時刻・日付は見本）。</p>
