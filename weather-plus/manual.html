@@ -7,11 +7,17 @@
 <meta name="claude:search" content="小さな画面に天気・雨雲・時刻を表示する卓上デバイスの、Web版の詳しい取扱説明書。安全上の注意、操作、最初の設定、各モード（画面の画像つき）、設定項目、ソフトウェアの更新、データの更新、エラーメッセージ一覧、仕様を、白地に黒の細い枠で区切ったメモ風の1ページにまとめています。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/header.css">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#000;--small:.8125rem}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP",system-ui,sans-serif;font-weight:400;letter-spacing:.2rem;text-align:justify;overflow-x:clip}
-main{max-width:760px;margin:0 auto;padding:0 20px 80px}
+/* 本文の位置は、公式サイトの .wrapper2 と同じ */
+main{margin:150px calc(var(--side) + min(5%,75px)) 80px calc(var(--side) + min(23%,345px))}
+main>h2{font-size:1.3em}
+footer{position:fixed;bottom:0;left:var(--side);margin-left:5%;margin-bottom:2%}
+@media(max-width:1000px){footer{position:static;margin-bottom:20px}}
+@media(max-width:700px){main{margin:110px 5% 40px}}
 h1,h2,h3,h4{font-weight:700;line-height:1.35;margin:0}
 p{margin:.5em 0}
 @media(max-width:700px){body{font-size:var(--small);line-height:1.5rem;letter-spacing:.1rem;text-align:left}}
@@ -23,7 +29,7 @@ table{width:100%;border-collapse:collapse;font-size:1em;line-height:inherit;marg
 th,td{text-align:left;vertical-align:top;padding:.55em .5em;border-bottom:1px solid var(--ink)}
 th{font-weight:700;border-bottom:1px solid var(--ink);font-size:var(--small)}
 td.k{font-weight:400;white-space:nowrap}
-pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ink)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:var(--small);text-align:left}.stack td:empty{display:none}}
 </style>
@@ -31,24 +37,41 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
 </head>
 <body>
 
-<style>
-header.top{max-width:760px;margin:0 auto;padding:48px 20px 24px}
-header.top h1{font-size:2rem}
-header.top .doc{margin-top:1.5em}
-</style>
-<header class="top">
-  <h1>PARERGO™</h1>
-  <p>‘weather +’</p>
-  <p class="doc">取扱説明書（詳細版）<br><span class="small">ソフトウェア v1.2.0・2026.12.29 作成</span></p>
+<header>
+    <h1><a href="../index.html">PARERGO™</a></h1>
+    <details>
+        <summary aria-label="menu"><span></span><span></span><span></span></summary>
+        <nav>
+            <ul>
+                <li><a href="../about_electronics.html">about (electronics)</a></li>
+                <li><a href="../about_art.html">about (art)</a></li>
+                <li><a href="../shop.html">shop</a></li>
+                <li><a href="../guide.html" style="color: red;">guide</a></li>
+                <li><a href="https://www.instagram.com/parergo_official/"><img class="sns_logo" src="../img/instagram_logo_gray.svg" alt="instagram"></a></li>
+            </ul>
+        </nav>
+    </details>
 </header>
 
+<main>
+<p><a href="../guide.html">guide</a> / <a href="./">weather +</a> / manual</p>
+<h2>PARERGO™ ‘weather +’ 取扱説明書（詳細版）</h2>
+<p class="small">ソフトウェア v1.2.0・2026.12.29 作成</p>
+
 <style>
-nav.toc{position:static;background:var(--bg);border-bottom:1px solid var(--ink);z-index:5}
-nav.toc .scroll{display:flex;gap:6px;max-width:760px;margin:0 auto;padding:10px 20px;white-space:nowrap}
-nav.toc a{color:var(--ink);text-decoration:none;font-size:var(--small);border:1px solid var(--ink);padding:6px 12px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
-nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--ink);outline:none}
-@media(min-width:900px){nav.toc{position:sticky;top:0}}
-.lead{max-width:760px;margin:0 auto;padding:22px 20px 0}
+nav.toc{margin:30px 0}
+nav.toc .scroll{display:flex;flex-wrap:wrap;gap:10px}
+nav.toc a{color:var(--ink);text-decoration:none;border:1px dashed var(--ink);padding:6px 16px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+nav.toc a:hover,nav.toc a:focus-visible{border-style:solid}
+/* PC では左の余白に置き、読み進めても見えるようにする */
+@media(min-width:900px){
+nav.toc{position:fixed;top:150px;left:var(--side);margin:0 0 0 5%;width:min(17%,255px);text-align:left}
+nav.toc .scroll{flex-direction:column;gap:0}
+nav.toc a{border:0;padding:8px 0;min-height:0;font-size:var(--small);line-height:1.5;letter-spacing:.1rem}
+nav.toc a:hover,nav.toc a:focus-visible{text-decoration:underline;text-underline-offset:.3em}
+}
+@media print{nav.toc{position:static;width:auto}}
+.lead{margin:20px 0}
 </style>
 <nav class="toc" aria-label="目次"><div class="scroll">
   <a href="#device">1 | こんなデバイス</a>
@@ -62,7 +85,7 @@ nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--ink);outline:none}
 <p class="lead">ソフトウェア 1.2.0 の説明です。前の版をお使いの場合は画面や操作が違うため、先に<a href="#update">ソフトウェアの更新</a>をご覧ください。</p>
 
 <style>
-section.sec{border:1px solid var(--ink);margin:44px 0 0;padding:22px 22px 18px;position:relative}
+section.sec{border:1px dashed var(--ink);margin:44px 0 0;padding:22px 22px 18px;position:relative}
 section.sec > h2{font-size:1.3em;margin:0 0 18px}
 section.sec > h2 i{font-style:normal}
 h3.s{display:flex;align-items:baseline;gap:10px;font-size:1em;margin:30px 0 12px}
@@ -104,7 +127,6 @@ main a{overflow-wrap:anywhere}
 td.chap{font-weight:700;font-size:var(--small);padding-top:1.4em;border-bottom:1px solid var(--ink)}
 @media(max-width:600px){.stack td.chap{padding-inline-start:0;border:0}.stack td.chap::before{content:none}}
 </style>
-<main>
 
 <section class="sec" id="device">
   <h2><i>1</i> | こんなデバイス</h2>
@@ -393,5 +415,6 @@ td.chap{font-weight:700;font-size:var(--small);padding-top:1.4em;border-bottom:1
 <p class="small" style="text-align:center;margin-top:40px">PARERGO™</p>
 <p class="small" style="text-align:center">ソフトウェア v1.2.0・2026.12.29 作成</p>
 </main>
+<footer><small>&copy; 2025-2026 NCIV</small></footer>
 </body>
 </html>

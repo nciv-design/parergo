@@ -1,0 +1,118 @@
+/* 全ページ共通のタイトルとメニュー */
+:root {
+    /* 横幅が 1500px を超える画面での、左右の余り */
+    --side: max(0px, (100% - 1500px) / 2);
+}
+html {
+    /* ページ内リンクで飛んだとき、タイトルの下に隠れないように */
+    scroll-padding-top: calc(2vw + 90px);
+}
+header {
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    right: 0;
+    box-sizing: border-box;
+    height: calc(2vw + 72px);
+    padding: 2vw calc(var(--side) + min(5%, 75px)) 0 calc(var(--side) + 5%);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: white;
+}
+header h1 {
+    position: relative;
+    z-index: 1;
+    margin: 21px 0;
+    font-size: 2em;
+    font-weight: bold;
+    line-height: 1.8rem;
+}
+header a {
+    color: black;
+    text-decoration: none;
+    mix-blend-mode: normal;
+}
+
+/* ハンバーガーメニュー（details を開くとメニューが出る） */
+header summary {
+    position: relative;
+    z-index: 1;
+    width: 48px;
+    height: 48px;
+    margin: 12px -10px 0 0;
+    list-style: none;
+    cursor: pointer;
+}
+header summary::-webkit-details-marker {
+    display: none;
+}
+header summary span {
+    position: absolute;
+    left: 10px;
+    width: 28px;
+    height: 2px;
+    background: black;
+}
+header summary span:nth-child(1) { top: 15px; }
+header summary span:nth-child(2) { top: 23px; }
+header summary span:nth-child(3) { top: 31px; }
+header details[open] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+header details[open] span:nth-child(2) { display: none; }
+header details[open] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* 開いたメニュー。文字は本文と同じ大きさで、左端も本文にそろえる */
+header nav {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    padding: 140px 5% 40px calc(var(--side) + min(23%, 345px));
+    overflow-y: auto;
+    background: white;
+}
+header ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+header li {
+    margin: 0;
+}
+header li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+header li a:hover {
+    text-decoration: underline;
+    text-underline-offset: .3em;
+}
+.sns_logo {
+    height: 20px;
+    width: 20px;
+}
+
+@media (max-width: 700px) {
+    header nav {
+        padding-top: 100px;
+        padding-left: 5%;
+    }
+}
+@media print {
+    header {
+        position: static;
+    }
+    header details {
+        display: none;
+    }
+}
+
+/* トップページは、後ろの 3D が見えるように背景をなくす */
+header.top {
+    background: none;
+    pointer-events: none;
+}
+header.top h1, header.top details {
+    pointer-events: auto;
+}
