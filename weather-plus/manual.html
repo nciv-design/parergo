@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARERGO weather + 取扱説明書（詳細版）</title>
+<meta name="claude:search" content="小さな画面に天気・雨雲・時刻を表示する卓上デバイスの、Web版の詳しい取扱説明書。安全上の注意、操作、最初の設定、各モード（画面の画像つき）、設定項目、ソフトウェアの更新、データの更新、エラーメッセージ一覧、仕様を、白地に黒の細い枠で区切ったメモ風の1ページにまとめています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#000;--small:.8125rem}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP",system-ui,sans-serif;font-weight:400;letter-spacing:.2rem;text-align:justify;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:0 20px 80px}
+h1,h2,h3,h4{font-weight:700;line-height:1.35;margin:0}
+p{margin:.5em 0}
+@media(max-width:700px){body{font-size:var(--small);line-height:1.5rem;letter-spacing:.1rem;text-align:left}}
+b{font-weight:700}
+code{font:inherit;overflow-wrap:anywhere}
+.mono{font-size:var(--small);overflow-wrap:anywhere}
+.mode{display:inline-block;font-weight:400;border:1px solid var(--ink);font-size:var(--small);letter-spacing:.1em;padding:0 .45em;line-height:1.5;vertical-align:.05em}
+table{width:100%;border-collapse:collapse;font-size:1em;line-height:inherit;margin:.6em 0}
+th,td{text-align:left;vertical-align:top;padding:.55em .5em;border-bottom:1px solid var(--ink)}
+th{font-weight:700;border-bottom:1px solid var(--ink);font-size:var(--small)}
+td.k{font-weight:400;white-space:nowrap}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ink)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:var(--small);text-align:left}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header.top{max-width:760px;margin:0 auto;padding:48px 20px 24px}
+header.top h1{font-size:2rem}
+header.top .doc{margin-top:1.5em}
+</style>
+<header class="top">
+  <h1>PARERGO™</h1>
+  <p>‘weather +’</p>
+  <p class="doc">取扱説明書（詳細版）<br><span class="small">ソフトウェア v1.2.0・2026.12.29 作成</span></p>
+</header>
+
+<style>
+nav.toc{position:static;background:var(--bg);border-bottom:1px solid var(--ink);z-index:5}
+nav.toc .scroll{display:flex;gap:6px;max-width:760px;margin:0 auto;padding:10px 20px;white-space:nowrap}
+nav.toc a{color:var(--ink);text-decoration:none;font-size:var(--small);border:1px solid var(--ink);padding:6px 12px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--ink);outline:none}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+.lead{max-width:760px;margin:0 auto;padding:22px 20px 0}
+</style>
+<nav class="toc" aria-label="目次"><div class="scroll">
+  <a href="#device">1 | こんなデバイス</a>
+  <a href="#safety">2 | 安全のために</a>
+  <a href="#use">3 | 使い方</a>
+  <a href="#settings">4 | 詳細設定とスリープ</a>
+  <a href="#data">5 | データと通信</a>
+  <a href="#ref">6 | 資料</a>
+</div></nav>
+<p class="lead">同梱の「クイックガイド」の詳しい版です。画面に出る英語の文言は、本体の表記のまま載せています。画面の画像は、v1.2.0 のソフトウェアで描いた一例です（天気・時刻・日付は見本）。</p>
+<p class="lead">ソフトウェア 1.2.0 の説明です。前の版をお使いの場合は画面や操作が違うため、先に<a href="#update">ソフトウェアの更新</a>をご覧ください。</p>
+
+<style>
+section.sec{border:1px solid var(--ink);margin:44px 0 0;padding:22px 22px 18px;position:relative}
+section.sec > h2{font-size:1.3em;margin:0 0 18px}
+section.sec > h2 i{font-style:normal}
+h3.s{display:flex;align-items:baseline;gap:10px;font-size:1em;margin:30px 0 12px}
+h3.s:first-of-type{margin-top:4px}
+h3.s i{font-style:normal}
+strong{font-weight:700}
+h4{font-size:1em;margin:22px 0 6px}
+h4::before{content:none}
+h4.m{display:flex;align-items:center;gap:10px;margin-top:28px}
+h4.m::before{content:none}
+h4.m .mode{padding:2px 10px}
+ul.l{padding-left:1.2em;margin:.4em 0}
+ul.l li{margin:.35em 0}
+.note{border-top:1px solid var(--ink);margin-top:.5em;padding-top:.4em;font-size:var(--small);line-height:1.8}
+.small{font-size:var(--small);line-height:1.8}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,258px);gap:16px 14px;margin:14px 0 6px}
+figure{margin:0;width:258px}
+figure img{display:block;width:256px;height:128px;background:#000;image-rendering:pixelated;border:1px solid var(--ink);box-sizing:content-box}
+@media(max-width:340px){.shots{grid-template-columns:1fr}figure{width:100%}figure img{width:100%;height:auto;aspect-ratio:2/1;box-sizing:border-box}}
+figcaption{font-size:var(--small);line-height:1.8;margin-top:6px;text-align:left}
+p.cap{font-size:var(--small);line-height:1.8;margin:2px 0 10px}
+.wrapk td.k{white-space:normal}
+a{color:var(--ink)}
+/* 補足の吹き出し：押すと開く */
+.tip{position:relative;margin:16px 0 0 54px;border:1px solid var(--ink);min-height:46px}
+.tip::before{content:"";position:absolute;left:-5.5px;top:18px;width:9px;height:9px;background:var(--bg);border:solid var(--ink);border-width:0 0 1px 1px;transform:rotate(45deg)}
+.tip summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 16px;cursor:pointer;list-style:none;font-weight:700}
+.tip summary::-webkit-details-marker{display:none}
+.tip summary::after{content:"+";font-weight:400}
+.tip[open] summary::after{content:"-"}
+.tip img{position:absolute;right:calc(100% + 12px);top:41px;translate:0 -100%;image-rendering:pixelated}
+.tip p{margin:0 16px 12px;font-size:var(--small);line-height:1.8}
+@media(hover:hover){.tip summary:hover img{animation:hop .4s steps(2) 2}}
+.tip[open] img{animation:hop .4s steps(2) 2}
+@keyframes hop{50%{transform:translateY(-3px)}}
+@media(min-width:601px){table table td.mono{white-space:nowrap}}
+@media print{.tip::details-content{content-visibility:visible;height:auto}}
+main a{overflow-wrap:anywhere}
+td.chap{font-weight:700;font-size:var(--small);padding-top:1.4em;border-bottom:1px solid var(--ink)}
+@media(max-width:600px){.stack td.chap{padding-inline-start:0;border:0}.stack td.chap::before{content:none}}
+</style>
+<main>
+
+<section class="sec" id="device">
+  <h2><i>1</i> | こんなデバイス</h2>
+  <p>公開されている天気のデータを Wi-Fi で取り込み、小さな画面に天気・雨雲・時刻を表示する道具です。日本は気象庁、ヨーロッパは MET Norway（ノルウェー気象研究所）のデータを使います。つまみひとつで <span class="mode">weather</span> <span class="mode">clock</span> <span class="mode">timer</span> <span class="mode">light</span> の4つのモードを切り替えて使います。自宅のほかに、別の場所を3か所まで登録して、天気を見ることができます。</p>
+  <h4>同梱物</h4>
+  <table class="wrapk">
+    <tr><td class="k">本体</td><td>×1</td></tr>
+    <tr><td class="k">フレーム（PARERGO™ ‘perfboard frame’）</td><td>×1</td></tr>
+    <tr><td class="k">壁固定用ピン</td><td>×4</td></tr>
+    <tr><td class="k">クイックガイド</td><td>×1</td></tr>
+  </table>
+  <p class="small">USB ケーブルと AC アダプターは付属しません。USB Type-C・5V の、PSE マークのある市販のアダプターをご用意ください。</p>
+  <h4>各部の名前</h4>
+  <table>
+    <tr><td class="k">画面</td><td>OLED（128×64ドット・単色）</td></tr>
+    <tr><td class="k">つまみ</td><td>回す・押すの2つで操作します</td></tr>
+    <tr><td class="k">LED</td><td>傘の知らせ・タイマー・ライト・スリープ中の点滅（電球色）</td></tr>
+    <tr><td class="k">スピーカー</td><td>操作音・タイマーの音</td></tr>
+    <tr><td class="k">USB Type-C</td><td>電源（5V）。電池は入っていません</td></tr>
+  </table>
+</section>
+
+<section class="sec" id="safety">
+  <h2><i>2</i> | 安全のために</h2>
+  <p>けがや故障を防ぐため、次のことをお守りください。</p>
+  <ul class="l">
+    <li><strong>防災の判断には使わないでください。</strong>警報・注意報・避難情報は表示しません。避難などの判断は、気象庁（海外では、その国の気象機関）や自治体の発表で確かめてください。</li>
+    <li><strong>煙・こげくさいにおい・異常な熱</strong>に気づいたら、すぐに USB ケーブルを抜いてください。</li>
+    <li>電源には、PSE マークのある USB AC アダプター（5V）を使ってください。</li>
+    <li>水のかかる所、湿気・直射日光・暖房器具の近くに置かないでください。ぬれた手で触らないでください。</li>
+    <li>金属の上に置かないでください（基板の裏がショートするおそれ）。</li>
+    <li>明るくした LED を、近くで直接見つめないでください。</li>
+    <li>壁固定用ピンは先がとがっています。本体やピンは、小さなお子様の手の届かない所に置いてください。</li>
+  </ul>
+  <p class="note">OLED は同じ画面を長く表示すると、焼き付くことがあります。スリープ機能のご利用をおすすめします。</p>
+</section>
+
+<section class="sec" id="use">
+  <h2><i>3</i> | 使い方</h2>
+
+  <h3 class="s"><i>3-1</i>基本操作</h3>
+  <table class="stack">
+    <thead><tr><th>つまみ</th><th>ふだんの画面</th><th>設定画面</th></tr></thead>
+    <tr><td class="k">回す</td><td><span class="mode">weather</span> 画面を切り替える<br><span class="mode">clock</span> デザインを切り替える<br><span class="mode">timer</span> 時間を決める<br><span class="mode">light</span> 明るさを変える</td><td>項目を選ぶ</td></tr>
+    <tr><td class="k">短く押す</td><td><span class="mode">weather</span> 次の場所へ（別の場所を登録しているとき。<a href="#places">ほかの場所の天気</a>）<br><span class="mode">timer</span> スタート／ストップ<br>鳴っている音を止める。Wi-Fi がつながらず、天気や時刻を出せないときは、Wi-Fi の一覧へ</td><td>決定</td></tr>
+    <tr><td class="k">1秒押す</td><td>次のモードへ</td><td>ひとつ前に戻る</td></tr>
+    <tr><td class="k">5秒押す</td><td>設定画面へ（1秒で切り替わる前のモードに戻ってから入る）</td><td>設定を終える</td></tr>
+  </table>
+  <p>1秒押すごとに <span class="mode">weather</span> → <span class="mode">clock</span> → <span class="mode">timer</span> → <span class="mode">light</span> の順に切り替わります（並び順は設定で変更可）。</p>
+  <ul class="l small">
+    <li>設定画面の右上には <code>1s◀ 5s✕</code>（1秒で戻る・5秒で終了）が出ます。</li>
+    <li>回す向きは設定の <code>reverse knob</code> で逆にできます。</li>
+    <li>電源を入れた瞬間に、小さなノイズ音が出ることがあります。異常ではありません。</li>
+  </ul>
+  <div class="shots"><figure><img src="img/settings-01_root_connection.png" alt="設定画面の一覧。右上に 1s と 5s の印" loading="lazy" width="256" height="128"><figcaption>設定画面。右上の <code>1s◀ 5s✕</code> が、1秒で戻る・5秒で終了の印</figcaption></figure></div><p class="cap">画面は一例です。</p>
+
+  <details class="tip">
+    <summary><img src="img/tip-wave.png" alt="" width="27" height="30">つまみの細かい動き</summary>
+    <p>設定画面は、2分操作しないとふだんの画面に戻ります。</p><p>押した直後と離した直後（0.25秒）は、回転を受け付けません。</p>
+  </details>
+  <h3 class="s"><i>3-2</i>最初の設定</h3>
+  <p>初めて電源を入れると、画面の案内に沿って設定します。画面の右上の <code>1/3</code>〜<code>3/3</code> が手順の番号です（地図の画面には出ません）。つまみを1秒押すと、ひとつ前に戻ります（パスワードの入力中を除く）。</p>
+  <ol>
+    <li>Wi-Fi を選ぶ　近くのネットワークを一覧に出します。鍵のマークはパスワード付き、チェックマークは記憶しているもの、いちばん下の <code>rescan</code> で探し直します。回して選び、押して決定。<br>パスワードはつまみで1文字ずつ入れます。下の文字を回して選び、押すと1文字入ります。文字の輪の先頭に <code>OK</code>・<code>DEL</code>（1文字消す）・<code>ESC</code>（やめる）があります。1秒押すと、文字の種類（記号・小文字・大文字・数字）を飛ばせます。入力をやめて戻るときは <code>ESC</code> を選びます。</li>
+    <li>時刻合わせ（<code>1/3</code>）　<code>SYNCING CLOCK</code>。インターネットから時刻を取ります。</li>
+    <li>地域を選ぶ（<code>2/3</code>）　はじめに世界地図で <code>JAPAN</code> か <code>EUROPE</code> を選び、そのあと地図で場所をしぼります。回して選び、押して決定。
+      <ul class="l">
+        <li>日本　都道府県、詳しい地域、アメダスの観測所の順に選びます。都道府県は、選んでいる所が塗りつぶされ、右に名前と「<code>13/47</code>」（何番目か）、小さな全国地図が出ます。詳しい地域は、都道府県の中の境目を点線で出します（例 <code>TOKYO 1/4</code>）。観測所は、読み込んだあと（<code>LOADING</code>、数秒）、四角で出ます。</li>
+        <li>ヨーロッパ　国（44か国）、地域、町の順に選びます。国を選ぶと、その国の地図を公式サイトから受け取ります（進み具合のバーが出ます。1秒押すと取り消し）。国によっては、地域を選ぶ画面がないか、2回あります。</li>
+      </ul>
+      観測所と町は、名前の ABC 順に並びます。24か所を超える地域では、先に頭文字を選びます（<code>INITIAL</code>）。日本の観測所は、いまの気温・前日の気温・雨雲の数値・周辺の地図の中心に使います。離島（例：伊豆大島）も、その島を含む地域を選べば選べます。</li>
+    <li>天気の準備（<code>3/3</code>）　<code>GETTING WEATHER</code>。最初の予報を取ります。取れるまで自動でやり直します。チェックマークと <code>READY</code> が出て音が鳴ると完了。傘の画面から始まります。</li>
+  </ol>
+  <div class="shots"><figure><img src="img/setup-03_wifi_list.png" alt="Wi-Fi の一覧" loading="lazy" width="256" height="128"><figcaption>Wi-Fi の一覧</figcaption></figure><figure><img src="img/setup-04_password.png" alt="パスワードの入力" loading="lazy" width="256" height="128"><figcaption>パスワードの入力</figcaption></figure><figure><img src="img/setup-06_syncing_clock.png" alt="1/3 時刻合わせ" loading="lazy" width="256" height="128"><figcaption>1/3 時刻合わせ</figcaption></figure><figure><img src="img/setup-07_world.png" alt="世界地図でヨーロッパを選んでいるところ" loading="lazy" width="256" height="128"><figcaption>2/3 世界地図で選ぶ</figcaption></figure><figure><img src="img/region_select_tokyo.gif" alt="地図の上で選ぶ都道府県が動く様子" loading="lazy" width="256" height="128"><figcaption>2/3 地図で地域を選ぶ（動画）</figcaption></figure><figure><img src="img/setup-08_area_map.png" alt="詳しい地域" loading="lazy" width="256" height="128"><figcaption>詳しい地域</figcaption></figure><figure><img src="img/setup-09_station_map.png" alt="観測所" loading="lazy" width="256" height="128"><figcaption>観測所</figcaption></figure><figure><img src="img/setup-20_country.png" alt="ヨーロッパの国を選ぶ地図" loading="lazy" width="256" height="128"><figcaption>ヨーロッパ：国</figcaption></figure><figure><img src="img/setup-21_area.png" alt="ドイツの中の地域を選ぶ地図" loading="lazy" width="256" height="128"><figcaption>ヨーロッパ：地域</figcaption></figure><figure><img src="img/setup-22_initial.png" alt="町の頭文字を選ぶ画面" loading="lazy" width="256" height="128"><figcaption>頭文字（町が多い地域）</figcaption></figure><figure><img src="img/setup-23_town.png" alt="町を選ぶ地図" loading="lazy" width="256" height="128"><figcaption>ヨーロッパ：町</figcaption></figure><figure><img src="img/setup-10_getting_weather.png" alt="3/3 天気の準備" loading="lazy" width="256" height="128"><figcaption>3/3 天気の準備</figcaption></figure><figure><img src="img/setup-11_ready.png" alt="完了（READY）" loading="lazy" width="256" height="128"><figcaption>完了（READY）</figcaption></figure></div><p class="cap">画面は一例です。日本の地域の名前は、気象庁のデータの英語名のままです。</p>
+  <ul class="l small">
+    <li>世界地図で1秒押すと、Wi-Fi の設定へ戻ります。そのほかの地図の画面で1秒押すと、ひとつ前の段階へ戻ります。</li>
+    <li><code>SYNCING CLOCK</code> が20秒以上続くと <code>NO INTERNET? HOLD 1s: WI-FI</code> が出ます。1秒押すと Wi-Fi の設定へ戻ります。</li>
+  </ul>
+  <details class="tip">
+    <summary><img src="img/tip-butterfly.png" alt="" width="11" height="10">地域と観測所のこと</summary>
+    <p>観測所の一覧は、気象庁の区分どおりです。2つの地域に分かれる市区町村の観測所は、両方の地域に出ます。</p><p>地域の設定は、観測所を決めたときにはじめて書き換わります。途中で戻ったときは、前の設定のままです。</p><p>地図の画面の名前は、入るいちばん大きな文字で出ます（長い名前は折り返すか、文字が小さくなります）。</p>
+  </details>
+  <h4>2回目からの起動</h4>
+  <p>起動画面（約1.5秒）と Wi-Fi のマーク（約2.5秒）のあと、記憶している Wi-Fi へ、最後に選んだものから順に自動でつなぎます。つなぐ間は、つなぐ先の名前が出ます（<code>CONNECTING TO</code>）。どの画面でも、つまみを押すと近くの Wi-Fi の一覧が開きます。</p>
+  <p>つながらないときは <code>CAN'T CONNECT TO</code> と出ます。15秒さわらなければふだんの画面へ進み、裏で30秒ごとにつなぎ直します。</p>
+  <div class="shots"><figure><img src="img/setup-01_splash.png" alt="起動画面" loading="lazy" width="256" height="128"><figcaption>起動画面</figcaption></figure><figure><img src="img/setup-02_wifi_mark.png" alt="Wi-Fi のマーク（ここで押すと設定し直せる）" loading="lazy" width="256" height="128"><figcaption>Wi-Fi のマーク（押すと Wi-Fi の一覧へ）</figcaption></figure><figure><img src="img/setup-02b_connecting.png" alt="つなぐ先の Wi-Fi の名前" loading="lazy" width="256" height="128"><figcaption>つなぐ先の名前</figcaption></figure></div>
+
+  <h3 class="s"><i>3-3</i>各モードの紹介</h3>
+
+  <h4 class="m"><span class="mode">weather</span>天気</h4>
+  <p>回すと画面を切り替えます（下は初期の並び。並び順と表示／非表示は設定で変更可）。日本は7つ、ヨーロッパは <code>umbrella</code>・<code>day parts</code>・<code>temp graph</code>・<code>now</code> の4つで、雪のときは <code>rain/snow</code> も出ます。ヨーロッパの雨雲の画面はありません。</p>
+  <div class="shots"><figure><img src="img/umbrella.gif" alt="傘の画面。人の絵と降水確率" loading="lazy" width="256" height="128"><figcaption><code>umbrella</code> 傘（動画）</figcaption></figure><figure><img src="img/weather-02_day_parts.png" alt="<code>day parts</code> 朝昼晩" loading="lazy" width="256" height="128"><figcaption><code>day parts</code> 朝昼晩</figcaption></figure><figure><img src="img/weather-03_temp_graph.png" alt="<code>temp graph</code> 気温グラフ" loading="lazy" width="256" height="128"><figcaption><code>temp graph</code> 気温グラフ</figcaption></figure><figure><img src="img/weather-04_rain_1h.png" alt="<code>rain/snow</code> 雨と雪" loading="lazy" width="256" height="128"><figcaption><code>rain/snow</code> 雨と雪</figcaption></figure><figure><img src="img/weather-16_snow24h.png" alt="24時間の降雪量のグラフ" loading="lazy" width="256" height="128"><figcaption><code>rain/snow</code> 雪のとき</figcaption></figure><figure><img src="img/radar_japan.gif" alt="全国の雨雲が動く様子" loading="lazy" width="256" height="128"><figcaption><code>rain radar</code> 全国の雨雲（動画）</figcaption></figure><figure><img src="img/radar_local.gif" alt="観測所のまわりの雨雲が動く様子" loading="lazy" width="256" height="128"><figcaption><code>local radar</code> 周辺の雨雲（動画）</figcaption></figure><figure><img src="img/weather-07_now.png" alt="<code>now</code> いま" loading="lazy" width="256" height="128"><figcaption><code>now</code> いま</figcaption></figure></div><p class="cap">画面は一例です。予報は過去の東京のデータ、雨雲と1時間の雨は「雨が近づいてくる朝」に見えるように作った見本です。</p>
+  <table class="stack">
+    <thead><tr><th>画面</th><th>表示するもの</th></tr></thead>
+    <tr><td class="k"><span class="mono">umbrella</span><br>傘</td><td>人の絵と、天気の札、降水確率（ヨーロッパは1時間ごとの雨量のグラフ、6〜24時）。今から夜までの予報で判断します。18時からは自動で明日の分になり、右上に <code>TOMORROW</code> が出ます。<br>日本：手を振る＝30%未満、閉じた傘＝30%以上か雨の予報、傘をさす＝60%以上、大雨＝90%以上。<br>ヨーロッパ：手を振る＝雨の予報なし、閉じた傘＝少しでも雨の予報、傘をさす＝6時間に 1mm 以上、大雨＝1時間に 10mm 以上。<br>予報が分からないときは首をかしげて「？」（暑さや寒さが分かれば、そちらを表示）。
+      <p class="small" style="margin-top:.8em">雨のほか、雪・強風・暑さ・冷え込みも、人の姿と右側の札で表します。重なるときは、下の表の上ほど優先します（雨と強風のときは、傘が風にあおられた姿）。</p>
+      <table>
+        <tr><th>ようす</th><th>目安</th><th>札の例</th></tr>
+        <tr><td>雨</td><td>雨の予報がある。降りはじめ・やむ時刻。朝から夜まで続く日は ALL DAY。時刻の予報がないときは MAYBE RAIN</td><td class="mono">FROM 15:00<br>UNTIL 14:00<br>RAIN ALL DAY<br>MAYBE RAIN</td></tr>
+        <tr><td>雪</td><td>雪の予報があり、雨の予報はない。量は下の「雪の量」</td><td class="mono">SNOW 47 +8CM</td></tr>
+        <tr><td>強風</td><td>風の予報の最大が 10m/s 以上</td><td class="mono">WINDY 15M/S</td></tr>
+        <tr><td>猛暑</td><td>予想最高 35℃以上</td><td class="mono">HOT 36°C</td></tr>
+        <tr><td>暑い</td><td>予想最高 30℃以上</td><td class="mono">HOT 31°C</td></tr>
+        <tr><td>氷点下</td><td>予想最低 0℃未満</td><td class="mono">COLD -2°C</td></tr>
+        <tr><td>冷え込み</td><td>予想最高が前日の最高より 5℃以上低い</td><td class="mono">COLD 8°C ▼7</td></tr>
+        <tr><td>ふつうの日</td><td>18時までの空の移り変わり。&gt; は「のち」</td><td class="mono">SUNNY ALL DAY<br>SUNNY &gt;CLOUDY<br>PARTLY CLOUDY</td></tr>
+      </table>
+      <p class="note">※ 雪の量　雪の日は、積雪と、これから降る量を <code>47 +8CM</code> の形で出します。左がいまの積雪、+ の右が、画面に出ている日の24時までに降る量です。積もっていないときや、積雪を測っていない観測所と海外では、+ の数字だけが出ます。足もとの雪は、いまの積雪にこれから降る量を足した高さで描きます（人の身長を170cmと見立て、約90cmまで）。雪が降らない日も、積もっていれば、足もとの雪といまの積雪が出ます。これから降る量は、予報から計算した目安です。日本では気象庁の「1〜2cm」「3〜5cm」「6cm以上」の区分を足しているため、大雪の日は実際より少なく出ることがあります。</p></td></tr>
+    <tr><td class="k"><span class="mono">day parts</span><br>朝昼晩</td><td>6〜12時・12〜18時・18〜24時の天気アイコン、気温（9・15・21時）、降水確率（ヨーロッパは雨量 mm）。ヨーロッパの霧は、雲の下に <code>FOG</code> と出ます。右に回すと、明日の分が出てから次の画面へ進みます（明日の分のときだけ右上に日付）。過ぎた時間帯は薄く表示。明日のまま1分さわらないと今日に戻ります。</td></tr>
+    <tr><td class="k"><span class="mono">temp graph</span><br>気温グラフ</td><td>3時間ごとの気温予報の線、前日の気温（点線）、いまの縦線。前日の気温は、日本では選んだ観測所の実測、ヨーロッパでは本体が残しておいた予報の値です。今日の予報が残り少ないときは明日の分を出し、右上に <code>TOMORROW</code> が出ます。</td></tr>
+    <tr><td class="k"><span class="mono">rain/snow</span><br>雨と雪</td><td>ふだんは、30分前〜60分後の雨を5分ごとの棒で（<code>RAIN MM/H 1H</code>、左上は雨粒）。過去は網点、予測は塗りつぶし。目盛り 1・5・20 mm/h。60分先まで雨がなければ <code>NO RAIN FOR 1 HOUR</code>。<br>これから24時間に 1cm 以上積もる予想で、次に降るのが雪のときは、24時間の降雪量に替わります（<code>SNOW CM 24H</code>、左上は雪の結晶）。3時間ごとの棒の上の数字が cm です。予報から計算した目安です。<br>海外では、雪のときだけこの画面が出ます。</td></tr>
+    <tr><td class="k"><span class="mono">rain radar</span><br>全国の雨雲</td><td>日本地図に雨雲（日本のみ）。いま・15・30・45・60分後の5コマを順に表示。右下の小さな時計の針が何分後かを示します。左上に沖縄・奄美の枠。</td></tr>
+    <tr><td class="k"><span class="mono">local radar</span><br>周辺の雨雲</td><td>観測所を中心に約130km四方の雨雲と、海岸線・都道府県の境。雨の強さは網点の濃さで表します（日本のみ）。</td></tr>
+    <tr><td class="k"><span class="mono">now</span><br>いま</td><td>地名（大きな文字。設定の <code>home name</code> で自分の呼び名にできます）、いつの気温か（<code>AS OF 09:10</code>。実測が取れないときと、ヨーロッパでは予報の値で <code>FORECAST</code>）、いまの天気（晴れの夜は月）、気温。気温が1時間より古いときは、予報の気温を出します。長い地名は左へ流れ、1周すると5秒止まります。</td></tr>
+  </table>
+  <details class="tip">
+    <summary><img src="img/tip-moon.png" alt="" width="15" height="17">朝昼晩：深夜（0〜5時ごろ）の明日（日本）</summary>
+    <p>3時間ごとの予報がまだ出ていないため、1日単位の予報（天気・降水確率・最高／最低気温）で表示します。5時の発表後に詳しい予報に切り替わります。最高・最低気温には矢印の印（最高↑・最低↓）を付けます。</p>
+  </details>
+  <h4>傘の画面の姿</h4>
+  <p class="small">天気によって人の姿と札が変わります（目安は上の表）。札の <code>FROM</code> は降りはじめ、<code>UNTIL</code> はやむ時刻です。</p>
+  <div class="shots"><figure><img src="img/weather-01b_umbrella_tomorrow.png" alt="18時からは明日の分（TOMORROW）" loading="lazy" width="256" height="128"><figcaption>18時からは明日の分（TOMORROW）</figcaption></figure><figure><img src="img/weather-13_sky.png" alt="晴れのちくもりの日" loading="lazy" width="256" height="128"><figcaption>ふつうの日（晴れのちくもり）</figcaption></figure><figure><img src="img/umbrella.gif" alt="午後から雨の日" loading="lazy" width="256" height="128"><figcaption>午後から雨（動画）</figcaption></figure><figure><img src="img/weather-14_until.png" alt="やむ時刻" loading="lazy" width="256" height="128"><figcaption>雨がやむ時刻</figcaption></figure><figure><img src="img/weather-15_maybe.png" alt="降るかもしれない日" loading="lazy" width="256" height="128"><figcaption>降るかもしれない日</figcaption></figure><figure><img src="img/weather-08_mood_rain_wind.png" alt="雨と強風" loading="lazy" width="256" height="128"><figcaption>雨と強風</figcaption></figure><figure><img src="img/weather-09_mood_snow.png" alt="雪" loading="lazy" width="256" height="128"><figcaption>雪</figcaption></figure><figure><img src="img/weather-10_mood_wind.png" alt="強風" loading="lazy" width="256" height="128"><figcaption>強風</figcaption></figure><figure><img src="img/weather-11_mood_hot.png" alt="猛暑" loading="lazy" width="256" height="128"><figcaption>猛暑</figcaption></figure><figure><img src="img/weather-12_mood_cold.png" alt="冷え込み" loading="lazy" width="256" height="128"><figcaption>冷え込み</figcaption></figure></div><p class="cap">画面は一例です。</p>
+  <details class="tip">
+    <summary><img src="img/tip-umbrella.png" alt="" width="38" height="39">傘のランプ</summary>
+    <p>傘の画面のとき、LED がふわっと光って、傘が要りそうなことを知らせます。降水確率が30%以上か、雨や雪の予報のときに光ります（ヨーロッパは、雨や雪の予報のとき）。別の場所を見ているときは、その場所の傘を知らせます。必要なほど頻繁に光ります（6秒に1回 → 3秒に1回 → 3秒に2回）。18時以降は明日の傘。設定で切れます。</p>
+  </details>
+  <details class="tip">
+    <summary><img src="img/tip-snow.png" alt="" width="28" height="29">雪の豆知識</summary>
+    <p>同じ 1mm の水でも、雪になると高さが変わります。0℃くらいでは約1cm、-6℃以下では約2cm。寒い日の雪は、空気を多く含んで軽いためです。</p><p>weather + は、海外の雪の量を、この気温と高さの関係を使って計算しています。数字は目安です。</p><p>（気温と高さの数字は、<a href="https://www.jma.go.jp/jma/kishou/know/expert/pdf/r1_text/r1_kaisekisekisetsu.pdf">気象庁の資料</a>をもとに作成）</p>
+  </details>
+  <details class="tip">
+    <summary><img src="img/tip-snowman.png" alt="" width="17" height="15">お楽しみ</summary>
+    <p>ときどき小さなお楽しみが出ます（特別な日の帽子、レアな服装、ちょうちょや雪だるまのお客さん）。天気の表示には重ねません。設定の <code>surprises</code>（layout の中）で切れます。</p>
+  </details>
+
+  <h4 id="places">ほかの場所の天気</h4>
+  <p>自宅のほかに、別の場所を3か所まで登録できます（設定の <code>other places</code>）。天気の画面で短く押すたびに、自宅、1つ目、2つ目、3つ目、自宅の順に切り替わります。登録のない場所は飛ばします。</p>
+  <ul class="l">
+    <li>移動の画面　地図の上に線が伸び、行き先の名前と、現地の時刻が出ます。回すか押すと飛ばせます。着いても天気の受け取りが続いているときは、<code>LOADING</code> と出ます。すぐ近くの場所へは、地図を出さず、名前と時刻だけを出します。</li>
+    <li>枠　自宅以外の天気を見ている間は、画面の外側に枠が出ます。</li>
+    <li>自宅に戻る　1分さわらないと、自宅の天気に戻ります。戻る5秒前から枠が時計回りに消えていき、音が1回鳴って戻ります（操作音がオフなら鳴りません）。途中で回すか押すと、枠が元に戻り、1分を数え直します。ほかのモードに切り替えたときと、設定を開いたときも、自宅に戻ります。</li>
+    <li>時刻　天気は、見ている場所の現地の時刻で出します。<span class="mode">clock</span> の時計は、いつも自宅の時刻です。</li>
+    <li>サマータイム　サマータイムのある国では、始まりと終わりの決まりから本体が計算し、自動で切り替えます。国が決まりを変えると、1年のうち一部の期間だけ、その国の時刻と朝昼晩の区切りが1時間ずれることがあります。新しい決まりに合わせた地図のデータや更新を公式サイトに置いたあと、町を選び直すか、ソフトウェアを更新すると直ります。</li>
+  </ul>
+  <div class="shots"><figure><img src="img/switch.gif" alt="東京からベルリンへ線が伸び、枠が出て、ベルリンの天気に替わる様子" loading="lazy" width="256" height="128"><figcaption>東京からベルリンへ（動画）</figcaption></figure><figure><img src="img/away-now.png" alt="ベルリンのいまの天気。画面の外側に枠" loading="lazy" width="256" height="128"><figcaption>ベルリンの <code>now</code></figcaption></figure><figure><img src="img/away-umbrella.png" alt="ベルリンの傘の画面。下に雨量のグラフ" loading="lazy" width="256" height="128"><figcaption>ベルリンの <code>umbrella</code></figcaption></figure><figure><img src="img/away-day_parts.png" alt="ベルリンの朝昼晩。雨量は mm" loading="lazy" width="256" height="128"><figcaption>ベルリンの <code>day parts</code></figcaption></figure><figure><img src="img/back_home.gif" alt="枠が時計回りに消えて、自宅に戻る様子" loading="lazy" width="256" height="128"><figcaption>1分さわらず、自宅に戻るところ（動画）</figcaption></figure><figure><img src="img/away-loading.png" alt="移動の画面に LOADING" loading="lazy" width="256" height="128"><figcaption>受け取りを待っているところ</figcaption></figure></div><p class="cap">画面は一例です。</p>
+  <details class="tip">
+    <summary><img src="img/tip-clock.png" alt="" width="16" height="14">サマータイムの豆知識</summary>
+    <p>EU の国々は、3月の最後の日曜に時計を1時間進め、10月の最後の日曜に戻します。この切り替えをやめる案が2018年9月に出され、2019年3月に欧州議会も賛成しました。2018年の意見募集では、答えた人の84%が廃止を支持しています。</p><p>それでも、切り替えは今も続いています。夏時間と冬時間のどちらに固定するかで加盟国がまとまらず、最終的な決定も、その時期の予定もありません（2026年10月時点）。</p><p>（出典：<a href="https://www.consilium.europa.eu/en/policies/seasonal-time-changes">EU 理事会のページ</a>、<a href="https://www.euronews.com/2026/10/22/eu-planned-to-scrap-clock-changes-why-are-they-still-happening">Euronews、2026年10月22日の記事</a>。どちらも英語）</p>
+  </details>
+
+  <h4 class="m"><span class="mode">clock</span>時計</h4>
+  <p>回すと5種類のデザイン（<code>7-segment</code>・<code>analog</code>・<code>flip</code>・<code>binary</code>・<code>bars</code>）を切り替えます。<code>flip</code> は数字が変わるとカードがめくれます（約0.4秒）。時刻はネットから合わせ、自宅の地域の現地の時刻で出します（サマータイムも自動）。一度もつながらないうちは表示できません。</p>
+  <div class="shots"><figure><img src="img/modes-01_clock_7segment.png" alt="<code>7-segment</code>" loading="lazy" width="256" height="128"><figcaption><code>7-segment</code></figcaption></figure><figure><img src="img/modes-02_clock_analog.png" alt="<code>analog</code>" loading="lazy" width="256" height="128"><figcaption><code>analog</code></figcaption></figure><figure><img src="img/flip_clock.gif" alt="フリップ時計の数字がめくれる様子" loading="lazy" width="256" height="128"><figcaption><code>flip</code>（動画：09:59 → 10:00）</figcaption></figure><figure><img src="img/modes-04_clock_binary.png" alt="<code>binary</code>" loading="lazy" width="256" height="128"><figcaption><code>binary</code></figcaption></figure><figure><img src="img/modes-05_clock_bars.png" alt="<code>bars</code>" loading="lazy" width="256" height="128"><figcaption><code>bars</code></figcaption></figure></div><p class="cap">画面は一例です。</p>
+  <h4 class="m"><span class="mode">timer</span>タイマー</h4>
+  <p>回して5秒きざみで5秒〜10分に合わせ、短く押してスタート／ストップ。時間になると音と LED で知らせ、押すまで鳴り続けます。</p>
+  <div class="shots"><figure><img src="img/modes-06_timer_set.png" alt="時間を決める" loading="lazy" width="256" height="128"><figcaption>時間を決める</figcaption></figure><figure><img src="img/modes-07_timer_running.png" alt="動いているところ" loading="lazy" width="256" height="128"><figcaption>動いているところ</figcaption></figure></div><p class="cap">画面は一例です。</p>
+  <h4 class="m"><span class="mode">light</span>ライト</h4>
+  <p>LED を照明として点けます。画面は消え、LED だけが点きます。回すと明るさが変わります。</p>
+</section>
+
+<section class="sec" id="settings">
+  <h2><i>4</i> | 詳細設定とスリープ</h2>
+  <h4 style="margin-top:4px">スリープ</h4>
+  <p>設定した時間（<code>sleep after</code>）操作しないと画面が消え、回すか押すと戻ります。スリープ中も天気と雨雲は取り続け、LED が1分に1回ふわっと光ります（設定で切れます）。タイマーの作動中はスリープしません。ライトのときも、初期設定ではスリープしません（<code>sleep in light</code> を ON にすると、ほかのモードと同じ時間で消えます）。</p>
+  <h4 id="update">ソフトウェアの更新</h4>
+  <p>本体は、起動の少しあとと、そのあと1日2回、公式サイトで新しいソフトウェアがあるかを確かめます（<code>auto check</code>。OFF にしても <code>check now</code> で手で確かめられます）。</p>
+  <p>新しい版があると、設定画面と <code>software</code> に <code>NEW</code> の札が出ます。また、日中（18時まで）と夜（18時から）のそれぞれで、初めてつまみにさわったときに「NEW SOFTWARE」と版の番号の窓が出ます。最初は <code>later</code> が選ばれています。回して <code>update</code> を選んで押すと、そのまま更新します。<code>later</code> を押すと窓が閉じ、次の時間帯（日中なら夜、夜なら次の日の日中）にまた出ます。窓は、どちらかを押すまで消えません（スリープ中は消え、起きるとまた出ます）。</p>
+  <p>設定の <code>software</code> から更新するときは、<code>install</code> を押すと確認の窓が出ます。最初は <code>no</code> が選ばれています。<code>yes</code> を選んで押すと、更新が始まります。</p>
+  <p>書き換えるのは、お知らせの窓の <code>update</code> か、確認の窓の <code>yes</code> を押したときだけです。書き込む直前にもう一度版を確かめ（<code>CHECKING</code>）、書き込み中（<code>DOWNLOADING</code>・<code>KEEP POWER ON</code>）は電源を抜かずに待ちます。終わると再起動して、いつものように始まります。途中で電源や通信が切れても、元の版のまま動きます。</p>
+  <p>1.1.2 以前からの更新では、通信が途切れると <code>DOWNLOADING</code> の画面のまま進まなくなることがあります。受信した量（K の数字）が5分以上増えないときだけは、電源を抜き差しして、通信の安定した Wi-Fi でもう一度更新してください。元のソフトウェアのまま起動します。</p>
+  <div class="shots"><figure><img src="img/update-02_window_later.png" alt="お知らせの窓（最初は later）" loading="lazy" width="256" height="128"><figcaption>お知らせの窓（最初は later）</figcaption></figure><figure><img src="img/update-03_window_update.png" alt="update を選んだところ" loading="lazy" width="256" height="128"><figcaption>update を選んだところ</figcaption></figure><figure><img src="img/update-04_settings_new_badge.png" alt="設定画面の NEW の札" loading="lazy" width="256" height="128"><figcaption>設定画面の NEW の札</figcaption></figure><figure><img src="img/update-05_software_install.png" alt="software の install" loading="lazy" width="256" height="128"><figcaption>software の install</figcaption></figure><figure><img src="img/update-05b_install_confirm.png" alt="install の確認の窓。yes を選んだところ" loading="lazy" width="256" height="128"><figcaption>確認の窓（<code>yes</code> を選んだところ）</figcaption></figure><figure><img src="img/update-06_checking.png" alt="確認中" loading="lazy" width="256" height="128"><figcaption>確認中</figcaption></figure><figure><img src="img/update-07_downloading.png" alt="書き込み中" loading="lazy" width="256" height="128"><figcaption>書き込み中</figcaption></figure><figure><img src="img/update-08_updated_restarting.png" alt="完了して再起動" loading="lazy" width="256" height="128"><figcaption>完了して再起動</figcaption></figure><figure><img src="img/update-10_software_after.png" alt="更新後の software" loading="lazy" width="256" height="128"><figcaption>更新後の software</figcaption></figure></div><p class="cap">画面は一例です。v1.1.2 から v1.2.0 に更新するところです。</p>
+  <h4>設定項目</h4>
+  <p class="small">つまみを5秒押すと開きます。回して選び、押して決定。1秒押すと戻り、5秒押すと終わります。項目は5つの章（CONNECTION・CUSTOMIZE・SOFTWARE &amp; INFO・RESET・GUIDE）に分かれています。</p>
+  <table class="stack">
+    <thead><tr><th>項目</th><th>内容</th><th>初期値</th></tr></thead>
+    <tr><td colspan="3" class="chap">CONNECTION</td></tr>
+    <tr><td class="k mono">wi-fi</td><td><code>status</code>（つながり具合）、<code>add network</code>、<code>saved networks</code>（最大3件。選ぶと <code>connect</code>＝つなぐ、<code>forget</code>＝消す）</td><td>—</td></tr>
+    <tr><td class="k mono">region</td><td>自宅の場所を選び直す。最初の設定と同じ地図の画面です。どの画面でも、5秒押すと設定を終えます</td><td>初回設定の内容</td></tr>
+    <tr><td class="k mono">home name</td><td>天気の画面（<code>now</code>）に出す、自宅の名前（例 <code>HOME</code>）。パスワードと同じ入力画面で、英大文字・数字・スペース・ハイフン、20文字まで。雨雲の画面の地名にも出ます。空のまま <code>OK</code> で観測所や町の名前に戻ります。場所を選び直したときも、その名前に戻ります</td><td>観測所・町の名前</td></tr>
+    <tr><td class="k mono">other places</td><td>別の場所を3か所まで登録する。<code>(empty)</code> を押すと、地図で場所を選びます。登録した場所を押すと、<code>change place</code>（選び直す）、<code>place name</code>（名前を付ける）、<code>remove</code>（消す）。<code>map animation</code> を OFF にすると、切り替えのときに地図を出さず、名前と時刻だけを出します</td><td>登録なし<br>map animation ON</td></tr>
+    <tr><td colspan="3" class="chap">CUSTOMIZE</td></tr>
+    <tr><td class="k mono">layout</td><td><code>mode order</code>・<code>weather order</code>・<code>clock order</code>（並び順と表示／非表示。<code>weather order</code> には、自宅の地域で使える画面が並びます）、<code>after wake</code>（起動・スリープ明けのモード）、<code>tomorrow</code>（朝昼晩で明日も出す）、<code>surprises</code>（お楽しみ）、<code>reset to default</code></td><td>after wake：LAST<br>tomorrow：SHOW<br>お楽しみ ON</td></tr>
+    <tr><td class="k mono">sound &amp; LED</td><td><code>key beep</code>（操作音）、<code>umbrella LED</code>（傘のランプ）、<code>LED brightness</code>（2・5・10・25・50%）</td><td>ON／ON<br>5%</td></tr>
+    <tr><td class="k mono">screen &amp; knob</td><td><code>contrast</code>（LOW・MID・STD・MAX）、<code>upside down</code>（上下反転）、<code>reverse knob</code>（回す向きを逆に）</td><td>STD<br>OFF／OFF</td></tr>
+    <tr><td class="k mono">sleep</td><td><code>sleep after</code>（しない・5・10・30・60分）、<code>blink in sleep</code>（スリープ中の点滅）、<code>sleep in light</code>（ライト中もスリープする）</td><td>30分<br>点滅 ON<br>ライト中 OFF</td></tr>
+    <tr><td colspan="3" class="chap">SOFTWARE &amp; INFO</td></tr>
+    <tr><td class="k mono">software</td><td>今の版・最新の版・状態の表示、<code>auto check</code>（1日2回の自動の確認）、<code>check now</code>（今すぐ確かめる）、新しい版があれば <code>install</code>（確認の窓あり）。新しい版があると一覧に NEW の札が出ます</td><td>auto check ON</td></tr>
+    <tr><td class="k mono">data status</td><td>天気・雨雲・地図の線・時刻などの取得状況</td><td>—</td></tr>
+    <tr><td class="k mono">device info</td><td>ソフトウェアの版、動作時間、直前の再起動の理由、メモリ、MAC アドレスなど</td><td>—</td></tr>
+    <tr><td class="k mono">license</td><td>ライセンスの表示</td><td>—</td></tr>
+    <tr><td colspan="3" class="chap">RESET</td></tr>
+    <tr><td class="k mono">factory reset</td><td>記憶した Wi-Fi・地域・ほかの場所・設定・保存データをすべて消して再起動。<code>no</code> / <code>yes</code> で確かめます（最初は <code>no</code>）</td><td>—</td></tr>
+    <tr><td colspan="3" class="chap">GUIDE</td></tr>
+    <tr><td class="k mono">（QR コード）</td><td>いちばん下までつまみを回すと、詳しい説明書がある公式サイトの QR コードが画面いっぱいに出ます</td><td>—</td></tr>
+  </table>
+  <details class="tip">
+    <summary><img src="img/tip-wave.png" alt="" width="27" height="30">一覧の動き</summary>
+    <p>一覧は章ごとに分かれ、回すとなめらかにスクロールします。いちばん下まで回すと、公式サイトの QR コードが下から出てきます。長い名前は、選んでいる行だけ左へ流れます（Wi-Fi の一覧も同じ）。</p>
+  </details>
+  <div class="shots"><figure><img src="img/settings-01_root_connection.png" alt="CONNECTION" loading="lazy" width="256" height="128"><figcaption>CONNECTION</figcaption></figure><figure><img src="img/settings-02_root_customize.png" alt="CUSTOMIZE" loading="lazy" width="256" height="128"><figcaption>CUSTOMIZE</figcaption></figure><figure><img src="img/settings-03_root_software_info.png" alt="SOFTWARE &amp; INFO" loading="lazy" width="256" height="128"><figcaption>SOFTWARE &amp; INFO</figcaption></figure><figure><img src="img/settings-04_root_reset.png" alt="RESET" loading="lazy" width="256" height="128"><figcaption>RESET</figcaption></figure><figure><img src="img/settings-05_root_guide_qr.png" alt="GUIDE（QR コード）" loading="lazy" width="256" height="128"><figcaption>GUIDE（QR コード）</figcaption></figure><figure><img src="img/settings-10_wifi.png" alt="<code>wi-fi</code>" loading="lazy" width="256" height="128"><figcaption><code>wi-fi</code></figcaption></figure><figure><img src="img/settings-10b_saved.png" alt="記憶している Wi-Fi を選んだところ" loading="lazy" width="256" height="128"><figcaption><code>saved networks</code> で選んだところ</figcaption></figure><figure><img src="img/settings-11_region.png" alt="<code>region</code>" loading="lazy" width="256" height="128"><figcaption><code>region</code></figcaption></figure><figure><img src="img/settings-11b_place_name.png" alt="<code>home name</code>" loading="lazy" width="256" height="128"><figcaption><code>home name</code></figcaption></figure><figure><img src="img/settings-11c_other_places.png" alt="ほかの場所の一覧" loading="lazy" width="256" height="128"><figcaption><code>other places</code></figcaption></figure><figure><img src="img/settings-11d_other_place.png" alt="登録した場所を選んだところ" loading="lazy" width="256" height="128"><figcaption>登録した場所を選んだところ</figcaption></figure><figure><img src="img/settings-12_layout.png" alt="<code>layout</code>" loading="lazy" width="256" height="128"><figcaption><code>layout</code></figcaption></figure><figure><img src="img/settings-12b_mode_order.png" alt="<code>mode order</code>" loading="lazy" width="256" height="128"><figcaption><code>mode order</code></figcaption></figure><figure><img src="img/settings-12d_mode_order_moved.png" alt="時計をいちばん前に移したところ" loading="lazy" width="256" height="128"><figcaption>時計をいちばん前に移したところ</figcaption></figure><figure><img src="img/settings-12e_mode_order_hidden.png" alt="さらにライトを隠したところ" loading="lazy" width="256" height="128"><figcaption>さらにライトを隠したところ</figcaption></figure><figure><img src="img/settings-13_sound_led.png" alt="<code>sound &amp; LED</code>" loading="lazy" width="256" height="128"><figcaption><code>sound &amp; LED</code></figcaption></figure><figure><img src="img/settings-14_screen_knob.png" alt="<code>screen &amp; knob</code>" loading="lazy" width="256" height="128"><figcaption><code>screen &amp; knob</code></figcaption></figure><figure><img src="img/settings-15_sleep.png" alt="<code>sleep</code>" loading="lazy" width="256" height="128"><figcaption><code>sleep</code></figcaption></figure><figure><img src="img/settings-16_software.png" alt="<code>software</code>" loading="lazy" width="256" height="128"><figcaption><code>software</code></figcaption></figure><figure><img src="img/settings-17_data_status.png" alt="<code>data status</code>" loading="lazy" width="256" height="128"><figcaption><code>data status</code></figcaption></figure><figure><img src="img/settings-18_device_info.png" alt="<code>device info</code>" loading="lazy" width="256" height="128"><figcaption><code>device info</code></figcaption></figure><figure><img src="img/settings-19_license.png" alt="ライセンスの表示" loading="lazy" width="256" height="128"><figcaption><code>license</code></figcaption></figure><figure><img src="img/settings-20_factory_reset.png" alt="<code>factory reset</code>" loading="lazy" width="256" height="128"><figcaption><code>factory reset</code></figcaption></figure></div><p class="cap">画面は一例です。</p>
+</section>
+
+<section class="sec" id="data">
+  <h2><i>5</i> | データと通信</h2>
+  <h3 class="s"><i>5-1</i>使う前に知っておくこと</h3>
+  <ul class="l">
+    <li>気象庁と MET Norway の公開データを、小さな画面向けにまとめて表示します（代表アイコンの選び方、傘の4段階、雨の強さの網点など）。独自の予報ではありません。</li>
+    <li>気象庁や MET Norway がデータの提供形式を変えたり、データの提供元や公式サイトが暗号化通信の証明書の発行元を替えたりすると、ソフトウェアを更新するまで表示できなくなることがあります。提供が続くことは保証されません。</li>
+    <li>Wi-Fi は 2.4GHz（IEEE 802.11 b/g/n）、WPA／WPA2 のみ。5GHz や、ログイン画面が出る公衆 Wi-Fi では使えません。</li>
+    <li>天気を見られるのは、日本とヨーロッパの44か国です。場所はご自身で選びます。本体が現在地を調べることはありません。</li>
+    <li>時刻はインターネットの時刻サーバー（ntp.nict.jp ほか）で合わせ、選んだ場所の現地の時刻で出します（サマータイムも自動。<a href="#places">ほかの場所の天気</a>）。電池がないため、電源を抜くと時刻は消え、次につながったときに合わせ直します。</li>
+    <li>通信先は、気象庁のサーバー（www.jma.go.jp）、MET Norway のサーバー（api.met.no、ヨーロッパの天気を見るとき）、時刻サーバー、公式サイト（nciv-design.github.io）です。公式サイトには、新しいソフトウェアがあるかを1日2回（と起動の少しあと）確かめに行き、ヨーロッパの場所を選ぶときに国の地図を受け取ります。天気と公式サイトの通信は暗号化しています。ルーターの機器一覧には <code>parergo-weather-plus</code> と出ます。</li>
+    <li>天気を受け取るために、選んだ場所をデータの提供元に伝えます（日本は地域と観測所の番号、ヨーロッパは選んだ町の緯度・経度）。Wi-Fi の情報、付けた名前、設定は送りません。</li>
+  </ul>
+  <h3 class="s"><i>5-2</i>データの更新</h3>
+  <p>天気モードを見ているときは短い間隔で、ほかのモードやスリープ中も30分ごとに取ります。</p>
+  <table class="stack">
+    <thead><tr><th>データ</th><th>見ているとき</th><th>そのほか</th><th>失敗したら</th></tr></thead>
+    <tr><td>天気（予報・いまの気温・前日の気温）</td><td>10分ごと</td><td>30分ごと</td><td>1分後</td></tr>
+    <tr><td>開いている雨雲の画面（日本のみ）</td><td>5分ごと</td><td>—</td><td>2分後</td></tr>
+    <tr><td>そのほかの雨雲の画面（日本のみ）</td><td>30分ごと</td><td>30分ごと</td><td>2分後</td></tr>
+    <tr><td>時刻</td><td colspan="3">時刻サーバーで自動</td></tr>
+  </table>
+  <ul class="l">
+    <li>予報そのもの　30分ごとに取り直します。ヨーロッパの予報は、MET Norway が示す次の時刻までは取り直しません。</li>
+    <li>別の場所の天気　その場所を見ている間に取ります。前に見たときの予報が残っていれば、先にそれを出します。</li>
+    <li>予報が取れないとき　最後に取れた予報を24時間まで表示します（日付が変わると明日の予報を今日にずらす）。取得状況は <code>data status</code> で確かめられます。</li>
+    <li>雨雲が取れないとき　古いデータの予測のコマを「いま」側にずらして表示し、60分より古くなると出しません。</li>
+    <li>電圧が一瞬下がったとき　再起動して、直前のモードと画面に戻ります。2口の USB アダプターで、もう片方の口を抜き差ししたときに起きることがあります（<code>device info</code> に <code>LOW VOLT</code>）。</li>
+  </ul>
+  <details class="tip">
+    <summary><img src="img/tip-moon.png" alt="" width="15" height="17">裏側でしていること</summary>
+    <p>電源を入れ直したとき　時刻が合ったら、保存した予報を先に出してから取り直します。</p><p>Wi-Fi が切れたとき　30秒ごとにつなぎ直し、2分つながらなければ Wi-Fi を入れ直します。つながったら古いデータをすぐ取り直します。</p><p>深夜の自動再起動　メモリが少ないときや7日以上動き続けたときは、深夜3〜5時のスリープ中に、音も画面も出さずに再起動します（タイマー・ライトの使用中は除く）。</p>
+  </details>
+</section>
+
+<section class="sec" id="ref">
+  <h2><i>6</i> | 資料</h2>
+  <h3 class="s" id="errors"><i>6-1</i>エラーメッセージ一覧</h3>
+  <table class="stack">
+    <thead><tr><th>表示</th><th>意味と対処</th></tr></thead>
+    <tr><td class="mono">CONNECT FAIL<br>WRONG PASSWORD?</td><td>パスワードが違う可能性。確かめて入れ直す（合っていても、やり直すとつながることも）</td></tr>
+    <tr><td class="mono">NETWORK NOT FOUND</td><td>親機が見つからない。2.4GHz か、電波が届くかを確かめる</td></tr>
+    <tr><td class="mono">UNSUPPORTED SECURITY</td><td>対応していない暗号方式。親機の設定を WPA2 にする</td></tr>
+    <tr><td class="mono">ROUTER REFUSED</td><td>親機に断られた。MAC アドレスの制限など、親機の接続制限を確かめる</td></tr>
+    <tr><td class="mono">CAN'T CONNECT TO</td><td>記憶している Wi-Fi につながらない。30秒ごとに自動でつなぎ直します。押すと Wi-Fi の一覧へ</td></tr>
+    <tr><td class="mono">NO WIFI / OFFLINE</td><td>Wi-Fi につながっていない。自動でつなぎ直します。<code>PRESS: WI-FI LIST</code> と出ているときは、押すと Wi-Fi の一覧へ</td></tr>
+    <tr><td class="mono">SYNCING CLOCK が続く</td><td>インターネットに出られず時刻を合わせられない。ルーターの接続を確かめる。20秒以上続くと <code>NO INTERNET? HOLD 1s: WI-FI</code> が出て、1秒押すと Wi-Fi の設定へ</td></tr>
+    <tr><td class="mono">CAN'T REACH / TIMEOUT / LINE DROPPED</td><td>天気のデータのサーバーとの通信に失敗。自動でやり直します。長く続くときは電源を入れ直す</td></tr>
+    <tr><td class="mono">SERVER BUSY / SERVER DOWN</td><td>データの提供元のサーバー側の都合。そのまま待つ（自動でやり直します）</td></tr>
+    <tr><td class="mono">CAN'T LOAD</td><td>国の地図か観測所の一覧を受け取れない。Wi-Fi を確かめ、押してやり直す。1秒押すと戻る</td></tr>
+    <tr><td class="mono">LOADING（移動の画面）</td><td>通信の区切りを待っている。終わると天気の画面に替わる</td></tr>
+    <tr><td class="mono">NO MEMORY</td><td>本体のメモリ不足。自動でやり直します。続くときは電源を入れ直す</td></tr>
+    <tr><td class="mono">BAD DATA / NOT FOUND</td><td>データが読めない／ない。提供元のデータの形が変わった可能性。新しい版が出たら、設定の software か NEW SOFTWARE の窓から更新する</td></tr>
+    <tr><td class="mono">NEW SOFTWARE（窓）</td><td>新しいソフトウェアがある。update を選んで押すと更新、later で閉じる（次の時間帯にまた出る）</td></tr>
+    <tr><td class="mono">--</td><td>その値がまだない。取得状況は <code>data status</code> で確かめられます</td></tr>
+  </table>
+
+  <h3 class="s"><i>6-2</i>仕様</h3>
+  <table>
+    <tr><td class="k">マイコン</td><td>Seeed Studio XIAO ESP32C3（ESP32-C3）</td></tr>
+    <tr><td class="k">表示</td><td>128×64ドット 単色 OLED（SSD1306・I2C）</td></tr>
+    <tr><td class="k">操作</td><td>押しスイッチ付きロータリーエンコーダ</td></tr>
+    <tr><td class="k">音・光</td><td>圧電スピーカー、LED（電球色）</td></tr>
+    <tr><td class="k">無線</td><td>Wi-Fi 2.4GHz（IEEE 802.11 b/g/n）、WPA／WPA2</td></tr>
+    <tr><td class="k">電源</td><td>USB Type-C 5V</td></tr>
+    <tr><td class="k">電池</td><td>なし</td></tr>
+    <tr><td class="k">天気を見られる地域</td><td>日本、ヨーロッパの44か国（雨雲の画面は日本のみ）</td></tr>
+    <tr><td class="k">ソフトウェア</td><td>v1.2.0（この説明書の対象版）</td></tr>
+  </table>
+
+  <h3 class="s"><i>6-3</i>表示事項</h3>
+  <h4>データの出典</h4>
+  <p>日本　出典：気象庁ホームページ（<a href="https://www.jma.go.jp/">https://www.jma.go.jp/</a>）府県天気予報・地域時系列予報・週間天気予報・アメダス・ナウキャスト・地図の線を、本製品が加工して表示しています。表示内容は気象庁が作成したものではありません。</p>
+  <p>ヨーロッパ　天気は <a href="https://api.met.no/">MET Norway</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）、町の一覧は <a href="https://www.geonames.org/">GeoNames</a>（CC BY 4.0）、地図は <a href="https://www.naturalearthdata.com/">Natural Earth</a> のデータを、本製品が加工して表示しています。表示内容は、これらの提供元が作成したものではありません。</p>
+  <h4>技術基準適合証明</h4>
+  <p>本製品は、工事設計認証を受けた無線モジュールを内蔵しています。</p>
+  <h4>個人の情報と廃棄</h4>
+  <p>本体には Wi-Fi の名前とパスワード（最大3件）、選んだ場所、付けた名前、表示設定が保存されます。本体が現在地を調べたり、利用履歴を外部に送ったりすることはありません。天気を受け取るときに、選んだ場所をデータの提供元に伝えます。USB でパソコンにつなぐと、開発・不具合調査用の動作記録（取得の成否、メモリ、再起動の理由、接続先の Wi-Fi の名前など）が出力されます。パスワードは含みません。譲渡・廃棄の前には <code>factory reset</code> で消してください。廃棄はお住まいの自治体の区分に従ってください。</p>
+  <h4>ソフトウェアのライセンス</h4>
+  <p>ソフトウェアのライセンスは、<a href="https://nciv-design.github.io/parergo/weather-plus/licenses/">公式サイトのライセンスのページ</a>をご覧ください。</p>
+  <p class="small">Wi-Fi、USB Type-C、XIAO、ESP32 は、各社の商標または登録商標です。</p>
+</section>
+
+
+<p class="small" style="text-align:center;margin-top:40px">PARERGO™</p>
+<p class="small" style="text-align:center">ソフトウェア v1.2.0・2026.12.29 作成</p>
+</main>
+</body>
+</html>

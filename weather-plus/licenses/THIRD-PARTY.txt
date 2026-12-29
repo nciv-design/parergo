@@ -1,0 +1,39 @@
+Third-party software in PARERGO weather +
+
+arduino-esp32 3.3.12   (C) Espressif Systems and contributors   LGPL-2.1-or-later
+  https://github.com/espressif/arduino-esp32   (arduino-esp32_LGPL-2.1.txt)
+ESP-IDF 5.5   (C) Espressif Systems   Apache-2.0
+  https://github.com/espressif/esp-idf   (ESP-IDF_Apache-2.0.txt)
+Components used through ESP-IDF   (copyright list: ESP-IDF_COPYRIGHT.txt, texts: ESP-IDF_components.txt)
+  Mbed TLS          (C) The Mbed TLS Contributors                          Apache-2.0
+  lwIP              (C) 2001, 2002 Swedish Institute of Computer Science   BSD-3-Clause
+  FreeRTOS kernel   (C) Amazon.com, Inc. or its affiliates                 MIT
+  wpa_supplicant    (C) 2003-2022 Jouni Malinen and contributors           BSD-3-Clause
+  FreeBSD net80211  (C) 2004-2008 Sam Leffler, Errno Consulting            BSD
+  cJSON             (C) 2009-2017 Dave Gamble and cJSON contributors       MIT
+  protobuf-c        (C) 2008-2022 Dave Benson and the protobuf-c authors   BSD-2-Clause
+  TLSF allocator    (C) 2006-2016 Matthew Conte                            BSD-3-Clause
+  Newlib            (C) the respective parties                             BSD and similar
+  libgcc, libstdc++ (C) Free Software Foundation, Inc.   GPL-3.0 with GCC Runtime Library Exception
+U8g2 2.37.1   (C) 2016 olikraus@gmail.com   BSD-2-Clause   (U8g2.txt)
+  https://github.com/olikraus/u8g2
+Fonts 4x6, 5x7, 5x8, 6x10 (X11 misc-fixed)   public domain
+ProFont   (C) 2014 Carl Osterwald, Stephen C. Gilardi, Andrew Welch   MIT (below)
+QR Code generator library (reduced version)   (C) Project Nayuki   MIT (below)
+  https://www.nayuki.io/page/qr-code-generator-library
+puff (altered version)   (C) 2002-2013 Mark Adler   zlib license
+  https://github.com/madler/zlib/tree/master/contrib/puff
+
+MIT License
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

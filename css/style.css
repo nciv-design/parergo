@@ -1,0 +1,177 @@
+#canvas {
+    position: fixed;
+    height: 100vh;
+    width : 100vw;
+    left: 0;
+}
+/* @font-face {
+    font-family: myfont;
+    src: url(../asset/fonts/WIP_MARKS1_1.otf);
+  } */
+
+body {
+    /* background-color: palegoldenrod; */
+    /* background-color: rgb(0, 68, 52); */
+    color: black;
+    font-family: "Noto Sans JP";
+    text-align: justify;
+    letter-spacing: 0.2rem;
+    line-height: 1.8rem;
+}
+h1 {
+    font-weight: bold;
+}
+h2, h3 {
+    text-align: left;
+}
+h2 {
+    margin-top: 0;
+    font-size: 1.3em;
+}
+h3 {
+    margin-top: 0;
+    font-size: 1em;
+}
+p {
+    margin: 20px 0;
+}
+a {
+    /* color: white; */
+    color: black;
+    mix-blend-mode: difference;
+}
+li {
+    list-style: none;
+}
+sup {
+    font-size: small;
+}
+header {
+    position: fixed;
+    top: 0;
+    margin-left: 5%;
+    margin-top: 2%;
+    z-index: 9999;
+}
+footer {
+    position: fixed;
+    bottom: 0;
+    margin-left: 5%;
+    margin-bottom: 2%;
+    display: flex;
+    flex-direction: column;
+}
+img {
+    max-height: 100%;
+    max-width: 100%;
+}
+.sns_logo {
+    /* line-height: 100%; */
+    /* padding: 0; */
+    height: 20px;
+    width: 20px;
+  }
+
+.wrapper {
+    margin: auto;
+    max-width: 1500px;
+    /* width: 100%; */
+}
+
+.wrapper2 {
+    margin: 150px 5% 5% 23%;
+    /* width: calc(65%-150px); */
+}
+
+.flex {
+    display: flex;
+}
+
+/* 枠で囲ったリンク・製品の案内（shop / guide） */
+.boxes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+.box {
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    border: 1px dashed black;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.box p {
+    margin: 0 0 20px;
+}
+.box p:last-child {
+    margin: auto 0 0;
+}
+a.box {
+    text-decoration: none;
+}
+a.box:hover, a.box:focus-visible {
+    border-style: solid;
+}
+figure.box {
+    margin: 0;
+}
+figure.box svg {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto 10px;
+}
+.box figcaption {
+    text-align: center;
+}
+.box .link {
+    text-decoration: underline;
+}
+
+/* .right {
+    position: absolute;
+    right: 0;
+} */
+
+.right50 {
+    display: flex;
+    justify-content:right;
+    align-items: center;
+}
+.left50 {
+    display: flex;
+    justify-content:left;
+}
+.dwgs {
+    width: 100%;
+    display: flex;
+    justify-content: right;
+}
+.dwgs img {
+    min-width: 0;
+    max-height: 50vh;
+    object-fit: contain;
+}
+
+@media (max-width: 700px) {
+    body {
+        font-size: small;
+        letter-spacing: 0.1rem;
+        line-height: 1.5rem;
+    }
+    .right50 {
+        flex-direction: column;
+    }
+    .dwgs {
+        flex-direction: column;
+    }
+    .boxes {
+        grid-template-columns: 1fr;
+    }
+    .box {
+        padding: 20px;
+    }
+
+}
+
+
