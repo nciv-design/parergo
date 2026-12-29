@@ -1,4 +1,4 @@
-/* 全ページ共通のタイトルとメニュー、長いページの章立て */
+/* 全ページ共通のタイトルとメニュー、Web版マニュアルの章立て */
 :root {
     /* 横幅が 1500px を超える画面での、左右の余り */
     --side: max(0px, (100% - 1500px) / 2);
@@ -97,7 +97,7 @@ header li a:hover {
 html:has(.toc) {
     scroll-padding-top: calc(2vw + 140px);
 }
-.wrapper2:has(> .toc), main:has(> .toc) {
+main:has(> .toc) {
     margin-top: calc(2vw + 72px);
 }
 .toc {
