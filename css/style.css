@@ -101,6 +101,8 @@ a.box:hover, a.box:focus-visible {
 }
 figure.box {
     margin: 0;
+    padding: 20px 0;
+    border: 0;
 }
 figure.box svg {
     width: 100%;
