@@ -84,6 +84,10 @@ header li a {
     align-items: center;
     min-height: 44px;
 }
+/* 今いるページ。赤は about の図面と同じ */
+header li a[aria-current] {
+    color: #EE1C24;
+}
 header li a:hover {
     text-decoration: underline;
     text-underline-offset: .3em;
