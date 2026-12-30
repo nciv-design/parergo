@@ -83,7 +83,7 @@ img {
     display: flex;
     flex-direction: column;
     padding: 30px;
-    border: 1px dashed black;
+    border: 1px solid black;
     text-align: left;
     overflow-wrap: anywhere;
 }
@@ -97,7 +97,7 @@ a.box {
     text-decoration: none;
 }
 a.box:hover, a.box:focus-visible {
-    border-style: solid;
+    outline: 1px solid black;
 }
 figure.box {
     margin: 0;
