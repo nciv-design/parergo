@@ -38,18 +38,58 @@
         </header>
         <div class="wrapper2">
 
-            <h2>PARERGO™ ‘toggle’</h2>
+            <h2>
+                PARERGO™ ‘toggle’
+                <button class="manual-open" type="button" popovertarget="manuals"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M1 1H18L25 8V31H1ZM18 1V8H25M6 14H20M6 19H20M6 24H15"/></svg>manual</button>
+            </h2>
+            <!-- 「manual」を押すと出る取説の一覧。足すときは <a> から </a> までを写して直す。
+                 paper の中は、画像（表紙）か、Web ページの iframe -->
+            <div class="manuals" id="manuals" popover>
+                <button type="button" popovertarget="manuals" popovertargetaction="hide" aria-label="閉じる | close"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 2 20 20M20 2 2 20"/></svg></button>
+                <a href="manual/quick-guide-jp.pdf">
+                    <span class="paper"><img src="manual/cover.png" alt=""></span>
+                    クイックガイド<br>quick guide<br>日本語、PDF | JP, PDF
+                </a>
+                <a href="manual/quick-guide-en.pdf">
+                    <span class="paper"><img src="manual/cover.png" alt=""></span>
+                    クイックガイド<br>quick guide<br>英語、PDF | EN, PDF
+                </a>
+            </div>
             <p>
                 トグルスイッチで点灯する、電球色のライトユニットです（秋月の基板版）。<br>
                 A warm white light unit with a toggle switch (Akizuki board ver.).
             </p>
 
-            <div style="height: 4rem;"></div>
-            <h2>取扱説明書 | manual</h2>
-            <p>
-                <a href="manual/quick-guide-jp.pdf">☞ クイックガイド（日本語、PDF） | quick guide (Japanese, PDF)</a><br>
-                <a href="manual/quick-guide-en.pdf">☞ クイックガイド（英語、PDF） | quick guide (English, PDF)</a>
-            </p>
+            <!-- 写真とキャプション。写真は切り抜かれず、元の縦横比のまま出る。
+                 --w  写真の幅        （本文の幅に対する %）
+                 --x  左からの位置    （同じ。--w と足して 100% まで）
+                 --up 上に引き上げる量（同じ。大きくすると、前の写真と横に並ぶ）
+                 キャプションは写真の下。class="cap-top" で右上、class="cap-bottom" で右下に付く。
+                 足すときは figure の始めから終わりまでを写して、src と数字を直す。
+                 スマホでは数字を使わず、左、右、左…と自動で並ぶ -->
+            <div class="photos">
+                <figure class="cap-top" style="--w: 37%; --x: 0%; --up: 0%">
+                    <img src="../img/products/toggle-1.jpg" alt="点灯した ‘toggle’">
+                    <figcaption>
+                        フレームの中で、電球色の LED が点灯します。<br>
+                        A warm white LED lights up inside the frame.
+                    </figcaption>
+                </figure>
+                <figure style="--w: 44%; --x: 56%; --up: 36%">
+                    <img src="../img/products/toggle-2.jpg" alt="手に持った ‘toggle’">
+                    <figcaption>
+                        基板と部品は、覆わずに見せています。<br>
+                        The board and its parts are left uncovered.
+                    </figcaption>
+                </figure>
+                <figure class="cap-bottom" style="--w: 26%; --x: 8%; --up: 42%">
+                    <img src="../img/products/toggle-3.jpg" alt="‘toggle’ のスイッチと LED">
+                    <figcaption>
+                        スイッチを上に倒すと点灯し、下に倒すと消えます。<br>
+                        Flip the switch up to turn on, down to turn off.
+                    </figcaption>
+                </figure>
+            </div>
 
             <div style="height: 4rem;"></div>
             <h2>ケーブルと電源 | cable and power</h2>
