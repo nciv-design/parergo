@@ -217,11 +217,11 @@ figure.box svg {
 }
 
 /* 押すと開く項目（weather-plus の「その他」） */
-.others details {
+.others details, .others .row {
     padding-bottom: 1px;
     background: repeating-linear-gradient(90deg, black 0 3px, transparent 0 6px) bottom / 100% 1px no-repeat;
 }
-.others summary {
+.others summary, .others .row {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -231,11 +231,16 @@ figure.box svg {
     list-style: none;
     cursor: pointer;
 }
-.others a {
-    overflow-wrap: anywhere;
-}
 .others summary::-webkit-details-marker {
     display: none;
+}
+.others .row {
+    text-decoration: none;
+    mix-blend-mode: normal;
+}
+.others .row span {
+    font-weight: normal;
+    letter-spacing: 0;
 }
 .others summary::after {
     content: "+";

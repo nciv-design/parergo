@@ -4,11 +4,73 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>licenses | weather + | PARERGO™</title>
-    <!-- ライセンスの文は、weather-plus/index.html の「その他」に移した。直すときは、そちらを直す -->
-    <meta http-equiv="refresh" content="0; url=../#licenses">
-    <link rel="canonical" href="https://nciv-design.github.io/parergo/weather-plus/">
+    <link rel="stylesheet" href="../../css/sanitize.css">
+    <link rel="stylesheet" href="../../css/header.css">
+    <script>
+        // 読み込みが済むまで表示を待たせる（後から足すと、一瞬、スタイルのない画面が見える）
+        document.write('<link rel="stylesheet" href="../../css/style.css?ver=' + new Date().getTime() + '">')
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <p><a href="../#licenses">ライセンス | licenses</a></p>
+
+    <div class="wrapper">
+        <header>
+            <h1><a href="../../index.html">PARERGO™</a></h1>
+            <a class="insta" href="https://www.instagram.com/parergo_official/"><img class="sns_logo" src="../../img/instagram_logo_gray.svg" alt="instagram"></a>
+            <details>
+                <summary aria-label="menu"><span></span><span></span><span></span></summary>
+                <nav>
+                    <ul>
+                        <li><a href="../../about_electronics.html">about (electronics)</a></li>
+                        <li><a href="../../about_art.html">about (art)</a></li>
+                        <li><a href="../../products.html" aria-current="true">products</a></li>
+                        <li><a href="../../shop.html">shop</a></li>
+                        <li><a href="../../guide.html">guide</a></li>
+                    </ul>
+                </nav>
+            </details>
+        </header>
+
+        <div class="wrapper2">
+
+            <h2>ライセンス | licenses</h2>
+            <p>PARERGO™ weather + software © 2026 NCIV</p>
+            <p>
+                このソフトウェアは無保証です。自分で使うための改変と、そのために必要な解析はできます。<br>
+                This software is provided without warranty. You may modify it for your own use, and reverse engineer it as needed for that purpose.
+            </p>
+            <p>
+                1.1.2 までのソフトウェアは GPL-3.0-only です。デバイスをお持ちの方には、ソースコードを無料でお渡しします。ご連絡ください。<br>
+                Versions up to 1.1.2 are licensed under GPL-3.0-only. If you have the device, please contact us for the source code, free of charge.
+            </p>
+            <p>nciv.kohei[＠]gmail.com</p>
+
+            <div style="height: 4rem;"></div>
+            <h2>使用しているソフトウェア | third-party software</h2>
+            <p>
+                <a href="THIRD-PARTY.txt">☞ 一覧 | list</a><br>
+                <a href="arduino-esp32_LGPL-2.1.txt">☞ arduino-esp32 (LGPL-2.1)</a><br>
+                <a href="ESP-IDF_Apache-2.0.txt">☞ ESP-IDF, Mbed TLS (Apache-2.0)</a><br>
+                <a href="ESP-IDF_COPYRIGHT.txt">☞ ESP-IDF copyright list</a><br>
+                <a href="ESP-IDF_components.txt">☞ ESP-IDF components</a><br>
+                <a href="U8g2.txt">☞ U8g2 (BSD-2-Clause)</a>
+            </p>
+            <p>
+                <a href="parergo_weather_plus-1.2.1-relink.zip">☞ arduino-esp32 を差し替えるためのファイル | files for relinking with arduino-esp32 (1.2.1)</a><br>
+                <a href="parergo_weather_plus-1.2.0-relink.zip">☞ arduino-esp32 を差し替えるためのファイル | files for relinking with arduino-esp32 (1.2.0)</a>
+            </p>
+
+            <div style="height: 4rem;"></div>
+        </div>
+
+        <footer>
+            <small>&copy; 2025-2026 NCIV</small>
+        </footer>
+
+    </div>
+
 </body>
 </html>
