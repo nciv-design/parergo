@@ -231,6 +231,9 @@ figure.box svg {
     list-style: none;
     cursor: pointer;
 }
+.others a {
+    overflow-wrap: anywhere;
+}
 .others summary::-webkit-details-marker {
     display: none;
 }

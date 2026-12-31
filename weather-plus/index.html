@@ -278,26 +278,6 @@
                     </figcaption>
                 </figure>
             </div>
-            <p>
-                本体は Wi-Fi につながっていると、1日に2回、新しいソフトウェアがあるかを確認します。
-                新しいソフトウェアが見つかると、日中と夜（18時から）のそれぞれで最初に操作したときに「NEW SOFTWARE」の窓が出ます。update を選ぶと更新が始まります。
-                設定の software からも、確認と更新ができます。更新中は電源を抜かないでください。
-            </p>
-            <p>
-                1.1.2 以前からの更新では、通信が途切れると DOWNLOADING の画面のまま進まなくなることがあります。
-                受信した量（K の数字）が5分以上増えないときは、電源を抜き差しして、通信の安定した Wi-Fi でもう一度更新してください。元のソフトウェアのまま起動します。
-            </p>
-            <p>
-                When connected to Wi-Fi, the device checks for new software twice a day.
-                If there is new software, a "NEW SOFTWARE" window appears the first time you use the knob in the daytime and again in the evening (from 6 pm). Choose update to install it.
-                You can also check and install from software in the settings. Do not unplug the device while updating.
-            </p>
-            <p>
-                When updating from 1.1.2 or earlier, the device may stay on the DOWNLOADING screen if the connection is interrupted.
-                If the received amount (the number with K) does not increase for 5 minutes or more, unplug the device, plug it in again, and retry on a stable Wi-Fi connection. The device starts with the previous software.
-            </p>
-
-            <p><a href="licenses/">☞ ライセンス | licenses</a></p>
 
             <div style="height: 4rem;"></div>
             <h2>その他 | others</h2>
@@ -352,6 +332,27 @@
                     </ul>
                 </details>
                 <details>
+                    <summary>ソフトウェアの更新について | about software updates</summary>
+                    <p>
+                        本体は Wi-Fi につながっていると、1日に2回、新しいソフトウェアがあるかを確認します。
+                        新しいソフトウェアが見つかると、日中と夜（18時から）のそれぞれで最初に操作したときに「NEW SOFTWARE」の窓が出ます。update を選ぶと更新が始まります。
+                        設定の software からも、確認と更新ができます。更新中は電源を抜かないでください。
+                    </p>
+                    <p>
+                        1.1.2 以前からの更新では、通信が途切れると DOWNLOADING の画面のまま進まなくなることがあります。
+                        受信した量（K の数字）が5分以上増えないときは、電源を抜き差しして、通信の安定した Wi-Fi でもう一度更新してください。元のソフトウェアのまま起動します。
+                    </p>
+                    <p>
+                        When connected to Wi-Fi, the device checks for new software twice a day.
+                        If there is new software, a "NEW SOFTWARE" window appears the first time you use the knob in the daytime and again in the evening (from 6 pm). Choose update to install it.
+                        You can also check and install from software in the settings. Do not unplug the device while updating.
+                    </p>
+                    <p>
+                        When updating from 1.1.2 or earlier, the device may stay on the DOWNLOADING screen if the connection is interrupted.
+                        If the received amount (the number with K) does not increase for 5 minutes or more, unplug the device, plug it in again, and retry on a stable Wi-Fi connection. The device starts with the previous software.
+                    </p>
+                </details>
+                <details>
                     <summary>気象データ | weather data</summary>
                     <p>
                         出典：気象庁ホームページ（<a href="https://www.jma.go.jp/">https://www.jma.go.jp/</a>）<br>
@@ -372,6 +373,33 @@
                         Maps outside Japan: made with Natural Earth, processed. Towns: GeoNames (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), processed.
                     </p>
                 </details>
+                <!-- ライセンスはここだけに書く（licenses/ を開いた人も、ここに来る）。新しい版を出すときは、差し替えるためのファイルの行を足す -->
+                <details id="licenses">
+                    <summary>ライセンス | licenses</summary>
+                    <p>PARERGO™ weather + software © 2026 NCIV</p>
+                    <p>
+                        このソフトウェアは無保証です。自分で使うための改変と、そのために必要な解析はできます。<br>
+                        This software is provided without warranty. You may modify it for your own use, and reverse engineer it as needed for that purpose.
+                    </p>
+                    <p>
+                        1.1.2 までのソフトウェアは GPL-3.0-only です。デバイスをお持ちの方には、ソースコードを無料でお渡しします。ご連絡ください。<br>
+                        Versions up to 1.1.2 are licensed under GPL-3.0-only. If you have the device, please contact us for the source code, free of charge.
+                    </p>
+                    <p>nciv.kohei[＠]gmail.com</p>
+                    <p>使用しているソフトウェア | third-party software</p>
+                    <p>
+                        <a href="licenses/THIRD-PARTY.txt">☞ 一覧 | list</a><br>
+                        <a href="licenses/arduino-esp32_LGPL-2.1.txt">☞ arduino-esp32 (LGPL-2.1)</a><br>
+                        <a href="licenses/ESP-IDF_Apache-2.0.txt">☞ ESP-IDF, Mbed TLS (Apache-2.0)</a><br>
+                        <a href="licenses/ESP-IDF_COPYRIGHT.txt">☞ ESP-IDF copyright list</a><br>
+                        <a href="licenses/ESP-IDF_components.txt">☞ ESP-IDF components</a><br>
+                        <a href="licenses/U8g2.txt">☞ U8g2 (BSD-2-Clause)</a>
+                    </p>
+                    <p>
+                        <a href="licenses/parergo_weather_plus-1.2.1-relink.zip">☞ arduino-esp32 を差し替えるためのファイル | files for relinking with arduino-esp32 (1.2.1)</a><br>
+                        <a href="licenses/parergo_weather_plus-1.2.0-relink.zip">☞ arduino-esp32 を差し替えるためのファイル | files for relinking with arduino-esp32 (1.2.0)</a>
+                    </p>
+                </details>
             </div>
 
             <div style="height: 4rem;"></div>
@@ -384,6 +412,13 @@
     </div>
 
     <script>
+        // アドレスの最後が #licenses のときは、「その他」のライセンスを開いて見せる
+        if (location.hash === '#licenses') {
+            var licenses = document.getElementById('licenses');
+            licenses.open = true;
+            window.addEventListener('load', function () { licenses.scrollIntoView(); });
+        }
+
         // 最新版の番号は firmware/version.txt から読む（読めないときは上の数字のまま）
         fetch('firmware/version.txt', { cache: 'no-store' })
             .then(function (r) { return r.ok ? r.text() : null; })
