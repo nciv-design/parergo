@@ -22,6 +22,7 @@
     <div class="wrapper">
         <header>
             <h1><a href="../index.html">PARERGO™</a></h1>
+            <a class="insta" href="https://www.instagram.com/parergo_official/"><img class="sns_logo" src="../img/instagram_logo_gray.svg" alt="instagram"></a>
             <details>
                 <summary aria-label="menu"><span></span><span></span><span></span></summary>
                 <nav>
@@ -31,17 +32,24 @@
                         <li><a href="../products.html" aria-current="true">products</a></li>
                         <li><a href="../shop.html">shop</a></li>
                         <li><a href="../guide.html">guide</a></li>
-                        <li><a href="https://www.instagram.com/parergo_official/"><img class="sns_logo" src="../img/instagram_logo_gray.svg" alt="instagram"></a></li>
                     </ul>
                 </nav>
             </details>
         </header>
         <div class="wrapper2">
 
-            <h2>
-                PARERGO™ weather +
-                <button class="manual-open" type="button" popovertarget="manuals"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M1 1H18L25 8V31H1ZM18 1V8H25M6 14H20M6 19H20M6 24H15"/></svg>manual</button>
-            </h2>
+            <!-- 商品のカード：商品名、説明、購入ページ、取説 -->
+            <div class="card">
+                <h2>PARERGO™ ‘weather +’</h2>
+                <p>
+                    気象庁のデータから、天気と気温を表示する時計です。<br>
+                    A clock that shows the weather and temperature from Japan Meteorological Agency data.
+                </p>
+                <div class="card-links">
+                    <a href="https://parergo.stores.jp/"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M2 10H24V31H2ZM8 14V7A5 5 0 0 1 18 7V14"/></svg>ONLINE STORE</a>
+                    <button type="button" popovertarget="manuals"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M1 1H18L25 8V31H1ZM18 1V8H25M6 14H20M6 19H20M6 24H15"/></svg>manual</button>
+                </div>
+            </div>
             <!-- 「manual」を押すと出る取説の一覧。足すときは <a> から </a> までを写して直す。
                  paper の中は、画像（表紙）か、Web ページの iframe -->
             <div class="manuals" id="manuals" popover>
@@ -59,10 +67,6 @@
                     WEBマニュアル<br>web manual<br>日本語 | JP
                 </a>
             </div>
-            <p>
-                気象庁のデータから、天気と気温を表示する時計です。<br>
-                A clock that shows the weather and temperature from Japan Meteorological Agency data.
-            </p>
 
             <!-- 写真とキャプション。写真は切り抜かれず、元の縦横比のまま出る。
                  --w  写真の幅        （本文の幅に対する %）

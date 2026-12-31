@@ -35,6 +35,18 @@ header a {
     mix-blend-mode: normal;
 }
 
+/* メニューの左の Instagram */
+.insta {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    margin: 12px 0 0 auto;
+}
+
 /* ハンバーガーメニュー（details を開くとメニューが出る） */
 header summary {
     position: relative;
@@ -93,8 +105,8 @@ header li a:hover {
     text-underline-offset: .3em;
 }
 .sns_logo {
-    height: 20px;
-    width: 20px;
+    height: 24px;
+    width: 24px;
 }
 
 /* 章立て。タイトルの下の帯は読み進めても残り、「目次」を押すと開く */
@@ -188,7 +200,7 @@ main:has(> .toc) {
     header {
         position: static;
     }
-    header details, .toc {
+    header details, .insta, .toc {
         display: none;
     }
 }
@@ -198,6 +210,6 @@ header.top {
     background: none;
     pointer-events: none;
 }
-header.top h1, header.top details {
+header.top h1, header.top .insta, header.top details {
     pointer-events: auto;
 }
