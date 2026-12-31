@@ -198,6 +198,41 @@ figure.box svg {
     }
 }
 
+/* 画面の動画（GIF）とキャプション（weather-plus の「ソフトウェアの更新」） */
+.screens {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 384px));
+    gap: 40px;
+    margin: 20px 0 60px;
+}
+.screens figure {
+    margin: 0;
+}
+.screens img {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    border: 10px solid black;
+    background: black;
+    image-rendering: pixelated;
+}
+.screens figcaption {
+    margin-top: 15px;
+    font-size: 0.8125em;
+    line-height: 1.8;
+    text-align: left;
+    text-wrap: pretty;
+    word-break: auto-phrase;
+}
+@media (max-width: 700px) {
+    .screens {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+}
+
 /* 商品のカード（weather-plus / toggle）。大きさの比は、基板やショップカードと同じ 72:47。
    「manual」を押すと取説の一覧が出る */
 .card {
