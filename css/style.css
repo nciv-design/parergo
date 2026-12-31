@@ -146,6 +146,20 @@ figure.box svg {
     outline: 1px solid black;
 }
 
+/* 製品ページの写真（weather-plus / toggle） */
+.photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+.photos img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
 /* .right {
     position: absolute;
     right: 0;
@@ -202,6 +216,13 @@ figure.box svg {
     .products {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 30px 15px;
+    }
+    .photos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+    .photos img:first-child {
+        grid-column: 1 / -1;
     }
 
 }
