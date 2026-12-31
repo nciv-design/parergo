@@ -22,6 +22,7 @@
     <div class="wrapper">
         <header>
             <h1><a href="../index.html">PARERGO™</a></h1>
+            <a class="insta" href="https://www.instagram.com/parergo_official/"><img class="sns_logo" src="../img/instagram_logo_gray.svg" alt="instagram"></a>
             <details>
                 <summary aria-label="menu"><span></span><span></span><span></span></summary>
                 <nav>
@@ -31,17 +32,24 @@
                         <li><a href="../products.html" aria-current="true">products</a></li>
                         <li><a href="../shop.html">shop</a></li>
                         <li><a href="../guide.html">guide</a></li>
-                        <li><a href="https://www.instagram.com/parergo_official/"><img class="sns_logo" src="../img/instagram_logo_gray.svg" alt="instagram"></a></li>
                     </ul>
                 </nav>
             </details>
         </header>
         <div class="wrapper2">
 
-            <h2>
-                PARERGO™ ‘toggle’
-                <button class="manual-open" type="button" popovertarget="manuals"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M1 1H18L25 8V31H1ZM18 1V8H25M6 14H20M6 19H20M6 24H15"/></svg>manual</button>
-            </h2>
+            <!-- 商品のカード：商品名、説明、購入ページ、取説 -->
+            <div class="card">
+                <h2>PARERGO™ ‘toggle’</h2>
+                <p>
+                    トグルスイッチで点灯する、電球色のライトユニットです（秋月の基板版）。<br>
+                    A warm white light unit with a toggle switch (Akizuki board ver.).
+                </p>
+                <div class="card-links">
+                    <a href="https://parergo.stores.jp/items/6b0826366e9c8f4e992c4f54"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M2 10H24V31H2ZM8 14V7A5 5 0 0 1 18 7V14"/></svg>online store</a>
+                    <button type="button" popovertarget="manuals"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M1 1H18L25 8V31H1ZM18 1V8H25M6 14H20M6 19H20M6 24H15"/></svg>manual</button>
+                </div>
+            </div>
             <!-- 「manual」を押すと出る取説の一覧。足すときは <a> から </a> までを写して直す。
                  paper の中は、画像（表紙）か、Web ページの iframe -->
             <div class="manuals" id="manuals" popover>
@@ -55,10 +63,6 @@
                     クイックガイド<br>quick guide<br>英語、PDF | EN, PDF
                 </a>
             </div>
-            <p>
-                トグルスイッチで点灯する、電球色のライトユニットです（秋月の基板版）。<br>
-                A warm white light unit with a toggle switch (Akizuki board ver.).
-            </p>
 
             <!-- 写真とキャプション。写真は切り抜かれず、元の縦横比のまま出る。
                  --w  写真の幅        （本文の幅に対する %）

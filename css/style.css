@@ -194,34 +194,64 @@ figure.box svg {
     }
 }
 
-/* 商品名の右の「manual」と、押すと出る取説の一覧（weather-plus / toggle） */
-.manual-open {
+/* 商品のカード（weather-plus / toggle）。大きさの比は、基板やショップカードと同じ 72:47。
+   「manual」を押すと取説の一覧が出る */
+.card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 580px;
+    max-width: 100%;
+    aspect-ratio: 72 / 47;
+    margin-left: auto;
+    padding: 44px;
+    border: 1px solid black;
+}
+.card h2, .card p {
+    margin: 0;
+    text-align: left;
+}
+.card-links {
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+}
+.card-links a, .card-links button {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
     min-height: 44px;
-    margin: -8px 0 -8px 10px;
     padding: 0;
     border: 0;
     background: none;
     color: black;
     font: inherit;
-    font-size: small;
-    font-weight: normal;
-    letter-spacing: .1rem;
-    vertical-align: middle;
+    letter-spacing: inherit;
+    text-decoration: none;
+    mix-blend-mode: normal;
     cursor: pointer;
 }
-.manual-open svg {
+.card-links svg {
     width: 22px;
     height: 27px;
     fill: none;
     stroke: black;
     stroke-width: 1.4;
 }
-.manual-open:hover {
+.card-links a:hover, .card-links button:hover {
     text-decoration: underline;
     text-underline-offset: .3em;
+}
+@media (max-width: 700px) {
+    .card {
+        padding: 20px;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+    .card-links a, .card-links button {
+        margin-bottom: -8px;
+    }
 }
 .manuals {
     --paper: 220; /* 紙の幅（px） */
