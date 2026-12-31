@@ -116,6 +116,36 @@ figure.box svg {
     text-decoration: underline;
 }
 
+/* 製品の一覧（products） */
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 20px;
+    margin: 40px 0 0;
+    padding: 0;
+    text-align: left;
+}
+.products a, .products div {
+    display: block;
+    mix-blend-mode: normal;
+}
+.products a {
+    text-decoration: none;
+}
+.products a span {
+    text-decoration: underline;
+}
+.products img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+.products a:hover img, .products a:focus-visible img {
+    outline: 1px solid black;
+}
+
 /* .right {
     position: absolute;
     right: 0;
@@ -168,6 +198,10 @@ figure.box svg {
     }
     .box {
         padding: 20px;
+    }
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 15px;
     }
 
 }
