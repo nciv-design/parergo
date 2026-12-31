@@ -202,18 +202,44 @@ figure.box svg {
 .about h3 {
     margin-top: 60px;
 }
-.about ul {
+.about ul, .others ul {
     margin: 20px 0;
     padding-left: 1.5em;
     text-align: left;
 }
-.about li {
+.about li, .others li {
     list-style: "・";
 }
 @media (max-width: 700px) {
     .about h3 {
         margin-top: 40px;
     }
+}
+
+/* 押すと開く項目（weather-plus の「その他」） */
+.others details {
+    padding-bottom: 1px;
+    background: repeating-linear-gradient(90deg, black 0 3px, transparent 0 6px) bottom / 100% 1px no-repeat;
+}
+.others summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 52px;
+    font-weight: bold;
+    text-align: left;
+    list-style: none;
+    cursor: pointer;
+}
+.others summary::-webkit-details-marker {
+    display: none;
+}
+.others summary::after {
+    content: "+";
+    font-weight: normal;
+}
+.others details[open] summary::after {
+    content: "-";
 }
 
 /* モードの遷移図（weather-plus）。画面の間に矢印を付ける */
