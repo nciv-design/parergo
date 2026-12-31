@@ -2,6 +2,17 @@
 :root {
     /* 横幅が 1500px を超える画面での、左右の余り */
     --side: max(0px, (100% - 1500px) / 2);
+    /* 字間。文字の大きさに対する割合 */
+    --tracking: .2em;
+}
+@media (max-width: 700px) {
+    :root {
+        --tracking: .123em;
+    }
+}
+/* body だけに指定すると、本文の大きさで決まった長さが見出しや小さい文字にも付くので、要素ごとに指定する */
+:where(body, body *) {
+    letter-spacing: var(--tracking);
 }
 html {
     /* ページ内リンクで飛んだとき、タイトルの下に隠れないように */
@@ -27,9 +38,11 @@ header h1 {
     margin: 21px 0;
     font-size: 2em;
     font-weight: bold;
-    /* 字間は、パッケージの帯のロゴと同じ割合。画面の幅で変えない */
-    letter-spacing: .2em;
     line-height: 1.8rem;
+}
+/* ロゴの字間は、パッケージの帯のロゴと同じ割合。画面の幅で変えない */
+header h1, header h1 a {
+    letter-spacing: .2em;
 }
 header a {
     color: black;
@@ -141,7 +154,6 @@ main:has(> .toc) {
     color: black;
     font: inherit;
     font-size: small;
-    letter-spacing: .1rem;
     cursor: pointer;
 }
 .toc button::after {
@@ -174,7 +186,6 @@ main:has(> .toc) {
     color: black;
     font-size: small;
     line-height: 1.5;
-    letter-spacing: .1rem;
     text-decoration: none;
     mix-blend-mode: normal;
 }
