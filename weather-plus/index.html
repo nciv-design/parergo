@@ -108,17 +108,18 @@
                 Made to order. Each one is carefully made by hand, so please allow some time for delivery.
             </p>
 
+            <div style="height: 4rem;"></div>
             <!-- モードの遷移図。画面を足すときは figure の始めから終わりまでを写して直す。画面の間の矢印は自動で付く（class="flow no-arrow" なら付かない） -->
-            <h3>モード構成（2026AW edition） | modes (2026AW edition)</h3>
+            <h2>モード構成（2026AW edition） | modes (2026AW edition)</h2>
             <p>
                 つまみを回すと → の順に画面が替わり、1秒押すと次のモードへ移ります。画面は一例です。<br>
                 Turn the knob to move along the arrows. Hold it for 1 second to go to the next mode. Screens are examples.
             </p>
-            <h4>1. 天気 | weather</h4>
+            <h3>1. 天気 | weather</h3>
             <div class="flow">
                 <figure>
                     <img src="img/umbrella.gif" alt="傘をさした人と降水確率の画面" width="256" height="128" loading="lazy">
-                    <figcaption>傘<br>umbrella</figcaption>
+                    <figcaption>傘。要る日は LED が光ってお知らせします<br>umbrella. The LED lights up on days you need one</figcaption>
                 </figure>
                 <figure>
                     <img src="img/weather-02_day_parts.png" alt="朝昼晩の天気、気温、降水確率の画面" width="256" height="128" loading="lazy">
@@ -146,7 +147,7 @@
                 </figure>
             </div>
             <p class="hold">↓ 1秒押す | hold for 1 second</p>
-            <h4>2. 時計 | clock</h4>
+            <h3>2. 時計 | clock</h3>
             <div class="flow">
                 <figure>
                     <img src="img/modes-01_clock_7segment.png" alt="7セグメントの時計の画面" width="256" height="128" loading="lazy">
@@ -170,7 +171,7 @@
                 </figure>
             </div>
             <p class="hold">↓ 1秒押す | hold for 1 second</p>
-            <h4>3. タイマー | timer</h4>
+            <h3>3. タイマー | timer</h3>
             <div class="flow no-arrow">
                 <figure>
                     <img src="img/modes-06_timer_set.png" alt="タイマーの時間を決める画面" width="256" height="128" loading="lazy">
@@ -182,7 +183,7 @@
                 </figure>
             </div>
             <p class="hold">↓ 1秒押す | hold for 1 second</p>
-            <h4>4. 照明 | light</h4>
+            <h3>4. 照明 | light</h3>
             <div class="flow">
                 <figure>
                     <span class="off"></span>
@@ -190,24 +191,10 @@
                 </figure>
             </div>
             <p class="hold">↓ 1秒押すと、天気に戻ります | hold for 1 second to go back to weather</p>
-
-            <h3>特徴 | features</h3>
-            <ul>
-                <li>住んでいる地域は、つまみを回して地図から選びます。</li>
-                <li>傘が要る日は、LED が光ってお知らせします。</li>
-                <li>使い方の記録を、外部に送ることはありません。天気を受け取るときに、選んだ場所をデータの提供元に伝えます。</li>
-                <li>詳しい説明書は、設定画面の QR コードから見られます。</li>
-            </ul>
-            <ul>
-                <li>Choose your area on a map by turning the knob.</li>
-                <li>On days you need an umbrella, the LED lights up to let you know.</li>
-                <li>No usage records are sent anywhere. To get the weather, the place you choose is sent to the data provider.</li>
-                <li>The full guide can be opened from the QR code on the settings screen.</li>
-            </ul>
             </div>
 
             <div style="height: 4rem;"></div>
-            <h2>ソフトウェアの更新 | software update</h2>
+            <h2>ソフトウェア | software</h2>
             <p>
                 最新のソフトウェア | latest software : <span id="latest">1.2.1</span>
             </p>
@@ -351,6 +338,25 @@
                         When updating from 1.1.2 or earlier, the device may stay on the DOWNLOADING screen if the connection is interrupted.
                         If the received amount (the number with K) does not increase for 5 minutes or more, unplug the device, plug it in again, and retry on a stable Wi-Fi connection. The device starts with the previous software.
                     </p>
+                </details>
+                <details>
+                    <summary>セキュリティ | security</summary>
+                    <p>ソフトウェア 1.2.1 以降の内容です。</p>
+                    <ul>
+                        <li>AI の機能、マイク、カメラはありません。外からの接続や遠隔操作を受け付ける機能もありません。天気などのデータは、本体から取りに行きます。</li>
+                        <li>データの取得とソフトウェアの更新には、相手の証明書を確かめる暗号化通信（HTTPS）を使います。時刻合わせの通信は暗号化していません。</li>
+                        <li>ソフトウェアの更新は、つまみで選んだときだけ始まります。</li>
+                        <li>使い方の記録を、外部に送ることはありません。データを受け取るときに、選んだ場所と IP アドレスが通信先に伝わります。</li>
+                        <li>Wi-Fi のパスワードは本体の中に保存し、外部に送ることはありません。手放すときは、設定の factory reset で消してください。</li>
+                    </ul>
+                    <p>This applies to software 1.2.1 and later.</p>
+                    <ul>
+                        <li>There are no AI features, microphone or camera, and no function that accepts connections or remote control from outside. The device itself requests the weather and other data.</li>
+                        <li>Data and software updates are received over encrypted connections (HTTPS) that check the server's certificate. Time synchronization is not encrypted.</li>
+                        <li>A software update starts only when you choose it with the knob.</li>
+                        <li>No usage records are sent anywhere. When the device receives data, the place you choose and your IP address are passed to the server.</li>
+                        <li>The Wi-Fi password is stored in the device and is not sent outside. Before you give the device away, erase it with factory reset in the settings.</li>
+                    </ul>
                 </details>
                 <details>
                     <summary>気象データ | weather data</summary>

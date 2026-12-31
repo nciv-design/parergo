@@ -198,9 +198,6 @@ figure.box svg {
 }
 
 /* 商品の説明の箇条書き（weather-plus） */
-.about h3 {
-    margin-top: 60px;
-}
 .about ul, .others ul {
     margin: 20px 0;
     padding-left: 1.5em;
@@ -208,11 +205,6 @@ figure.box svg {
 }
 .about li, .others li {
     list-style: "・";
-}
-@media (max-width: 700px) {
-    .about h3 {
-        margin-top: 40px;
-    }
 }
 
 /* 押すと開く項目（weather-plus の「その他」） */
@@ -250,7 +242,7 @@ figure.box svg {
 }
 
 /* モードの遷移図（weather-plus）。画面の間に矢印を付ける */
-.about h4 {
+.about h3 {
     margin: 30px 0 15px;
     font-size: 1em;
     text-align: left;
