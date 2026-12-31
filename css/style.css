@@ -145,6 +145,10 @@ figure.box svg {
 .products a:hover img, .products a:focus-visible img {
     outline: 1px solid black;
 }
+/* about の「楽しみ方」に置く、小さい一覧 */
+.products.thumbs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
 
 /* 製品ページの写真とキャプション（weather-plus / toggle）。
    幅と位置は、HTML の style の --w、--x、--up で決める */
@@ -391,6 +395,9 @@ figure.box svg {
     .products {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 30px 15px;
+    }
+    .products.thumbs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .manuals {
         --paper: 140;
