@@ -6,8 +6,6 @@
     <title>toggle | PARERGO™</title>
     <link rel="stylesheet" href="../css/sanitize.css">
     <link rel="stylesheet" href="../css/header.css">
-    <link rel="stylesheet" href="../css/quick-guide.css">
-    <script type="module" src="../js/quick-guide.js"></script>
     <script>
         var element = document.createElement('link')
         element.setAttribute('rel', 'stylesheet')
@@ -42,13 +40,21 @@
 
             <h2>
                 PARERGO™ ‘toggle’
-                <a class="guide-open" href="#manuals" title="取扱説明書 | manual" aria-label="取扱説明書を見る | see the manuals"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M1 1H18L25 8V31H1ZM18 1V8H25M6 14H20M6 19H20M6 24H15"/></svg></a>
+                <button class="manual-open" type="button" popovertarget="manuals"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M1 1H18L25 8V31H1ZM18 1V8H25M6 14H20M6 19H20M6 24H15"/></svg>manual</button>
             </h2>
-            <!-- アイコンを押すと並ぶ取説。足すときは <li> を1行足す。data-fold は、4つ折りで開く A5 の PDF にだけ付ける -->
-            <ul class="manuals" id="manuals">
-                <li><a href="manual/quick-guide-jp.pdf" data-fold>クイックガイド<br>quick guide<br>日本語 | JP</a></li>
-                <li><a href="manual/quick-guide-en.pdf" data-fold>クイックガイド<br>quick guide<br>英語 | EN</a></li>
-            </ul>
+            <!-- 「manual」を押すと出る取説の一覧。足すときは <a> から </a> までを写して直す。
+                 paper の中は、画像（表紙）か、Web ページの iframe -->
+            <div class="manuals" id="manuals" popover>
+                <button type="button" popovertarget="manuals" popovertargetaction="hide" aria-label="閉じる | close"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 2 20 20M20 2 2 20"/></svg></button>
+                <a href="manual/quick-guide-jp.pdf">
+                    <span class="paper"><img src="manual/cover.png" alt=""></span>
+                    クイックガイド<br>quick guide<br>日本語、PDF | JP, PDF
+                </a>
+                <a href="manual/quick-guide-en.pdf">
+                    <span class="paper"><img src="manual/cover.png" alt=""></span>
+                    クイックガイド<br>quick guide<br>英語、PDF | EN, PDF
+                </a>
+            </div>
             <p>
                 トグルスイッチで点灯する、電球色のライトユニットです（秋月の基板版）。<br>
                 A warm white light unit with a toggle switch (Akizuki board ver.).

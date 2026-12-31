@@ -194,6 +194,117 @@ figure.box svg {
     }
 }
 
+/* 商品名の右の「manual」と、押すと出る取説の一覧（weather-plus / toggle） */
+.manual-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin: -8px 0 -8px 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: black;
+    font: inherit;
+    font-size: small;
+    font-weight: normal;
+    letter-spacing: .1rem;
+    vertical-align: middle;
+    cursor: pointer;
+}
+.manual-open svg {
+    width: 22px;
+    height: 27px;
+    fill: none;
+    stroke: black;
+    stroke-width: 1.4;
+}
+.manual-open:hover {
+    text-decoration: underline;
+    text-underline-offset: .3em;
+}
+.manuals {
+    --paper: 220; /* 紙の幅（px） */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 60px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: black;
+    background: white;
+    text-align: left;
+}
+.manuals > button {
+    display: none;
+}
+@supports selector(:popover-open) {
+    .manuals {
+        position: fixed;
+        inset: 0;
+        box-sizing: border-box;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        padding: 80px 5% 40px;
+        justify-content: center;
+        align-content: safe center;
+        overflow: auto;
+    }
+    .manuals:not(:popover-open) {
+        display: none;
+    }
+    .manuals > button {
+        display: block;
+        position: absolute;
+        top: calc(2vw + 12px);
+        right: calc(max(0px, (100% - 1500px) / 2) + min(5%, 75px) - 10px);
+        width: 48px;
+        height: 48px;
+        padding: 13px;
+        border: 0;
+        background: none;
+        cursor: pointer;
+    }
+    .manuals > button svg {
+        display: block;
+        stroke: black;
+        stroke-width: 2;
+    }
+}
+.manuals a {
+    width: calc(var(--paper) * 1px);
+    font-size: 0.8125em;
+    line-height: 1.8;
+    text-decoration: none;
+    mix-blend-mode: normal;
+}
+.manuals a:hover {
+    text-decoration: underline;
+    text-underline-offset: .3em;
+}
+.manuals .paper {
+    display: block;
+    box-sizing: border-box;
+    aspect-ratio: 74 / 105;
+    margin-bottom: 12px;
+    overflow: hidden;
+    border: 1px solid black;
+}
+.manuals img {
+    display: block;
+    width: 100%;
+}
+.manuals iframe {
+    width: 390px;
+    height: 554px;
+    border: 0;
+    transform: scale(calc(var(--paper) / 390));
+    transform-origin: 0 0;
+    pointer-events: none;
+}
+
 /* .right {
     position: absolute;
     right: 0;
@@ -250,6 +361,10 @@ figure.box svg {
     .products {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 30px 15px;
+    }
+    .manuals {
+        --paper: 140;
+        gap: 30px 28px;
     }
     .photos {
         margin: 40px 0 60px;
