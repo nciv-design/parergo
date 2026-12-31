@@ -7,10 +7,8 @@
     <link rel="stylesheet" href="../../css/sanitize.css">
     <link rel="stylesheet" href="../../css/header.css">
     <script>
-        var element = document.createElement('link')
-        element.setAttribute('rel', 'stylesheet')
-        element.setAttribute('href', '../../css/style.css?ver=' + new Date().getTime())
-        document.getElementsByTagName("head")[0].appendChild(element)
+        // 読み込みが済むまで表示を待たせる（後から足すと、一瞬、スタイルのない画面が見える）
+        document.write('<link rel="stylesheet" href="../../css/style.css?ver=' + new Date().getTime() + '">')
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
