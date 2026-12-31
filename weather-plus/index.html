@@ -99,7 +99,6 @@
 
             <!-- 商品の説明。STORES の商品説明と同じ内容（重なるものはこのページのほかの欄にまとめた） -->
             <div class="about">
-            <h2>商品について | about</h2>
             <p>
                 USB Type-C のケーブルにつないで Wi-Fi に接続すると、天気が表示されます。つまみを「回す」「押す」「長押しする」の3つの動作で操作する、シンプルなインターフェースです。壁にかけたり机に置いたりしてお使いください。<br>
                 Connect it to a USB Type-C cable and Wi-Fi, and it shows the weather. It is operated with a single knob and three actions: turn, press, and hold. A simple interface. Hang it on a wall or place it on a desk.
@@ -109,19 +108,88 @@
                 Made to order. Each one is carefully made by hand, so please allow some time for delivery.
             </p>
 
+            <!-- モードの遷移図。画面を足すときは figure の始めから終わりまでを写して直す。画面の間の矢印は自動で付く（class="flow no-arrow" なら付かない） -->
             <h3>モード構成（2026AW edition） | modes (2026AW edition)</h3>
-            <ol>
-                <li>天気（傘→朝昼晩の天気→気温グラフ→1時間の雨→全国の雨雲→周辺の雨雲→いまの天気）</li>
-                <li>時計（7セグメント、アナログ、フリップ、バイナリ、バー）</li>
-                <li>タイマー（回して時間設定、押してスタート＆ストップ）</li>
-                <li>照明（回して明るさ調整）</li>
-            </ol>
-            <ol>
-                <li>Weather (umbrella → morning, afternoon and evening → temperature graph → rain in 1 hour → rain clouds over Japan → rain clouds nearby → weather now)</li>
-                <li>Clock (7-segment, analog, flip, binary, bars)</li>
-                <li>Timer (turn to set the time, press to start and stop)</li>
-                <li>Light (turn to adjust the brightness)</li>
-            </ol>
+            <p>
+                つまみを回すと → の順に画面が替わり、1秒押すと次のモードへ移ります。画面は一例です。<br>
+                Turn the knob to move along the arrows. Hold it for 1 second to go to the next mode. Screens are examples.
+            </p>
+            <h4>1. 天気 | weather</h4>
+            <div class="flow">
+                <figure>
+                    <img src="img/umbrella.gif" alt="傘をさした人と降水確率の画面" width="256" height="128" loading="lazy">
+                    <figcaption>傘<br>umbrella</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/weather-02_day_parts.png" alt="朝昼晩の天気、気温、降水確率の画面" width="256" height="128" loading="lazy">
+                    <figcaption>朝昼晩の天気<br>morning, afternoon and evening</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/weather-03_temp_graph.png" alt="気温のグラフの画面" width="256" height="128" loading="lazy">
+                    <figcaption>気温グラフ<br>temperature graph</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/weather-04_rain_1h.png" alt="1時間の雨の棒グラフの画面" width="256" height="128" loading="lazy">
+                    <figcaption>1時間の雨<br>rain in 1 hour</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/radar_japan.gif" alt="日本地図の上を雨雲が動く画面" width="256" height="128" loading="lazy">
+                    <figcaption>全国の雨雲<br>rain clouds over Japan</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/radar_local.gif" alt="周辺の地図の上を雨雲が動く画面" width="256" height="128" loading="lazy">
+                    <figcaption>周辺の雨雲<br>rain clouds nearby</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/weather-07_now.png" alt="いまの天気と気温の画面" width="256" height="128" loading="lazy">
+                    <figcaption>いまの天気<br>weather now</figcaption>
+                </figure>
+            </div>
+            <p class="hold">↓ 1秒押す | hold for 1 second</p>
+            <h4>2. 時計 | clock</h4>
+            <div class="flow">
+                <figure>
+                    <img src="img/modes-01_clock_7segment.png" alt="7セグメントの時計の画面" width="256" height="128" loading="lazy">
+                    <figcaption>7セグメント<br>7-segment</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/modes-02_clock_analog.png" alt="アナログの時計の画面" width="256" height="128" loading="lazy">
+                    <figcaption>アナログ<br>analog</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/update-1.2-flip.gif" alt="フリップ時計の数字がめくれる画面" width="256" height="128" loading="lazy">
+                    <figcaption>フリップ<br>flip</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/modes-04_clock_binary.png" alt="バイナリの時計の画面" width="256" height="128" loading="lazy">
+                    <figcaption>バイナリ<br>binary</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/modes-05_clock_bars.png" alt="バーの時計の画面" width="256" height="128" loading="lazy">
+                    <figcaption>バー<br>bars</figcaption>
+                </figure>
+            </div>
+            <p class="hold">↓ 1秒押す | hold for 1 second</p>
+            <h4>3. タイマー | timer</h4>
+            <div class="flow no-arrow">
+                <figure>
+                    <img src="img/modes-06_timer_set.png" alt="タイマーの時間を決める画面" width="256" height="128" loading="lazy">
+                    <figcaption>回して時間設定<br>turn to set the time</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/modes-07_timer_running.png" alt="タイマーが動いている画面" width="256" height="128" loading="lazy">
+                    <figcaption>押してスタート＆ストップ<br>press to start and stop</figcaption>
+                </figure>
+            </div>
+            <p class="hold">↓ 1秒押す | hold for 1 second</p>
+            <h4>4. 照明 | light</h4>
+            <div class="flow">
+                <figure>
+                    <span class="off"></span>
+                    <figcaption>画面が消えて、LED が点きます。回して明るさ調整<br>The screen turns off and the LED lights up. Turn to adjust the brightness.</figcaption>
+                </figure>
+            </div>
+            <p class="hold">↓ 1秒押すと、天気に戻ります | hold for 1 second to go back to weather</p>
 
             <h3>特徴 | features</h3>
             <ul>

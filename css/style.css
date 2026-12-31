@@ -198,11 +198,11 @@ figure.box svg {
     }
 }
 
-/* 商品の説明の箇条書き（weather-plus の「商品について」） */
+/* 商品の説明の箇条書き（weather-plus） */
 .about h3 {
     margin-top: 60px;
 }
-.about ul, .about ol {
+.about ul {
     margin: 20px 0;
     padding-left: 1.5em;
     text-align: left;
@@ -210,12 +210,65 @@ figure.box svg {
 .about li {
     list-style: "・";
 }
-.about ol li {
-    list-style: decimal;
-}
 @media (max-width: 700px) {
     .about h3 {
         margin-top: 40px;
+    }
+}
+
+/* モードの遷移図（weather-plus）。画面の間に矢印を付ける */
+.about h4 {
+    margin: 30px 0 15px;
+    font-size: 1em;
+    text-align: left;
+}
+.flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px 34px;
+    padding-right: 34px; /* 行の終わりの矢印の場所 */
+}
+.flow figure {
+    position: relative;
+    margin: 0;
+}
+.flow img, .flow .off {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2;
+    border: 6px solid black;
+    background: black;
+}
+.flow:not(.no-arrow) figure:not(:last-child)::before {
+    content: "→";
+    position: absolute;
+    left: 100%;
+    top: 0;
+    width: 34px;
+    text-align: center;
+    letter-spacing: 0;
+}
+.flow figcaption {
+    margin-top: 10px;
+    font-size: 0.8125em;
+    line-height: 1.6;
+    text-align: left;
+    word-break: auto-phrase;
+}
+.about .hold {
+    margin: 25px 0;
+    text-align: left;
+}
+@media (max-width: 700px) {
+    .flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 26px;
+        padding-right: 26px;
+    }
+    .flow:not(.no-arrow) figure:not(:last-child)::before {
+        width: 26px;
     }
 }
 
