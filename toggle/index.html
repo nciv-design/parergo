@@ -6,6 +6,8 @@
     <title>toggle | PARERGO™</title>
     <link rel="stylesheet" href="../css/sanitize.css">
     <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/quick-guide.css">
+    <script type="module" src="../js/quick-guide.js"></script>
     <script>
         var element = document.createElement('link')
         element.setAttribute('rel', 'stylesheet')
@@ -38,30 +40,38 @@
         </header>
         <div class="wrapper2">
 
-            <h2>PARERGO™ ‘toggle’</h2>
+            <h2>
+                PARERGO™ ‘toggle’
+                <a class="guide-open" href="manual/quick-guide-jp.pdf" data-en="manual/quick-guide-en.pdf" aria-label="クイックガイドを開く | open the quick guide"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M1 1H18L25 8V31H1ZM18 1V8H25M6 14H20M6 19H20M6 24H15"/></svg></a>
+            </h2>
             <p>
                 トグルスイッチで点灯する、電球色のライトユニットです（秋月の基板版）。<br>
                 A warm white light unit with a toggle switch (Akizuki board ver.).
             </p>
 
-            <!-- 写真とキャプション。1枚目は縦長（2:3）、2枚目は横長（3:2）、3枚目は縦長（3:4）。
-                 替えるときは img/products/ に画像を置いて src を書き換える。比が違う写真は中央で切り抜かれる -->
+            <!-- 写真とキャプション。写真は切り抜かれず、元の縦横比のまま出る。
+                 --w  写真の幅        （本文の幅に対する %）
+                 --x  左からの位置    （同じ。--w と足して 100% まで）
+                 --up 上に引き上げる量（同じ。大きくすると、前の写真と横に並ぶ）
+                 キャプションは写真の下。class="cap-top" で右上、class="cap-bottom" で右下に付く。
+                 足すときは figure の始めから終わりまでを写して、src と数字を直す。
+                 スマホでは数字を使わず、左、右、左…と自動で並ぶ -->
             <div class="photos">
-                <figure>
+                <figure class="cap-top" style="--w: 37%; --x: 0%; --up: 0%">
                     <img src="../img/products/toggle-1.jpg" alt="点灯した ‘toggle’">
                     <figcaption>
                         フレームの中で、電球色の LED が点灯します。<br>
                         A warm white LED lights up inside the frame.
                     </figcaption>
                 </figure>
-                <figure>
+                <figure style="--w: 44%; --x: 56%; --up: 36%">
                     <img src="../img/products/toggle-2.jpg" alt="手に持った ‘toggle’">
                     <figcaption>
                         基板と部品は、覆わずに見せています。<br>
                         The board and its parts are left uncovered.
                     </figcaption>
                 </figure>
-                <figure>
+                <figure class="cap-bottom" style="--w: 26%; --x: 8%; --up: 42%">
                     <img src="../img/products/toggle-3.jpg" alt="‘toggle’ のスイッチと LED">
                     <figcaption>
                         スイッチを上に倒すと点灯し、下に倒すと消えます。<br>

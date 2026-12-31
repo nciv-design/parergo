@@ -1,0 +1,163 @@
+/* 商品名の右のアイコンと、開くクイックガイド。動きは js/quick-guide.js */
+.guide-open {
+    display: inline-block;
+    margin: -8px 0 -8px .3em;
+    padding: 6px;
+    line-height: 0;
+    vertical-align: middle;
+    mix-blend-mode: normal;
+}
+.guide-open svg {
+    width: 26px;
+    height: 32px;
+    fill: white;
+    stroke: black;
+    stroke-width: 1.2;
+}
+.guide-open:hover svg, .guide-open:focus-visible svg {
+    stroke: #EE1C24;
+}
+
+.qg {
+    --move: .6s;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    color: black;
+    background: transparent;
+}
+.qg::backdrop {
+    background: white;
+    opacity: 0;
+    transition: opacity .4s;
+}
+.qg.on::backdrop {
+    opacity: 1;
+}
+.qg-stage {
+    position: absolute;
+    inset: 64px 0 72px;
+    display: flex;
+    perspective: 2400px;
+}
+.qg.zoom .qg-stage {
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+/* 紙。幅は開いた大きさ（A5 の比） */
+.qg-sheet {
+    --w: min(90vw, (100dvh - 156px) * 148 / 210);
+    flex: none;
+    position: relative;
+    width: var(--w);
+    aspect-ratio: 148 / 210;
+    margin: auto;
+    cursor: zoom-in;
+    transform-style: preserve-3d;
+    transition: transform var(--move) ease-in-out;
+}
+.qg.zoom .qg-sheet {
+    --w: max(1000px, 90vw * .6);
+    cursor: zoom-out;
+}
+.qg-turn, .qg-col, .qg-top, .qg-bottom {
+    position: absolute;
+    transform-style: preserve-3d;
+    transition: transform var(--move) ease-in-out;
+}
+.qg-turn { inset: 0; }
+.qg-col { top: 0; width: 50%; height: 100%; }
+.qg-col:nth-child(2) { left: 50%; transform-origin: 0 50%; }
+.qg-top, .qg-bottom { left: 0; width: 100%; height: 50%; }
+.qg-bottom { top: 50%; transform-origin: 50% 0; }
+.qg canvas {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    background: white;
+    border: 1px solid black;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: border-color .3s;
+}
+.qg canvas.back { transform: rotateY(180deg); }
+
+/* 段階：0 アイコンの所、1 たたんだ表紙、2 横に開く、3 縦に開く */
+.qg[data-step="0"] .qg-sheet { transform: translate(var(--ix), var(--iy)) scale(var(--is)); }
+.qg[data-step="1"] .qg-sheet { transform: translate(25%, 25%); }
+.qg[data-step="2"] .qg-sheet { transform: translate(0, 25%); }
+.qg:is([data-step="0"], [data-step="1"]) .qg-col:nth-child(2) { transform: translateZ(-4px) rotateY(179deg); }
+.qg:not([data-step="3"]) .qg-bottom { transform: rotateX(-179.95deg); }
+.qg.back .qg-turn { transform: rotateY(180deg); }
+/* 開ききったら、折り目の線を消して外側の線だけにする */
+.qg[data-step="3"] canvas { border-color: transparent; transition-delay: var(--move); }
+.qg-turn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid black;
+    opacity: 0;
+    transition: opacity .3s;
+}
+.qg[data-step="3"] .qg-turn::after { opacity: 1; transition-delay: var(--move); }
+
+.qg-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    font-size: small;
+    letter-spacing: .1rem;
+}
+.qg-bar, .qg-close {
+    opacity: 0;
+    transition: opacity .3s;
+}
+.qg.on .qg-close, .qg.ready .qg-bar { opacity: 1; }
+.qg:not(.ready) .qg-bar { visibility: hidden; }
+.qg button, .qg-bar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: black;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: none;
+    mix-blend-mode: normal;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.qg button:hover, .qg-bar a:hover {
+    text-decoration: underline;
+    text-underline-offset: .3em;
+}
+.qg .qg-close {
+    position: absolute;
+    top: 10px;
+    right: 5%;
+    width: 44px;
+    justify-content: center;
+}
+.qg-close svg { width: 22px; height: 22px; stroke: black; stroke-width: 2; }
+
+@media (max-width: 700px) {
+    .qg-bar { gap: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .qg { --move: 0s; }
+}

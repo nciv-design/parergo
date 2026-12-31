@@ -146,56 +146,52 @@ figure.box svg {
     outline: 1px solid black;
 }
 
-/* 製品ページの写真とキャプション（weather-plus / toggle）。3枚を左右にずらして置く */
+/* 製品ページの写真とキャプション（weather-plus / toggle）。
+   幅と位置は、HTML の style の --w、--x、--up で決める */
 .photos {
+    display: flow-root;
     margin: 60px 0 100px;
 }
 .photos figure {
-    display: flex;
-    gap: 3.3%;
-    margin: 0;
+    position: relative;
+    width: var(--w, 40%);
+    margin: calc(60px - var(--up, 0%)) 0 0 var(--x, 0%);
+}
+.photos figure:first-child {
+    margin-top: 0;
 }
 .photos img {
     display: block;
-    flex: none;
-    object-fit: cover;
+    width: 100%;
+    max-height: none;
 }
 .photos figcaption {
     max-width: 260px;
+    margin: 20px 0 0 auto;
     font-size: 0.8125em;
     line-height: 1.8;
     text-align: left;
     text-wrap: pretty;
     word-break: auto-phrase;
 }
-/* 1枚目：左。キャプションは右上 */
-.photos figure:nth-child(1) img {
-    width: 37%;
-    aspect-ratio: 2 / 3;
+.photos .cap-top figcaption, .photos .cap-bottom figcaption {
+    position: absolute;
+    left: 100%;
+    width: 240px;
+    margin: 0 0 0 30px;
 }
-/* 2枚目：右。1枚目と高さを少し重ねる。キャプションは右下で、3枚目の位置に影響しない */
-.photos figure:nth-child(2) {
-    display: block;
-    width: 53.5%;
-    margin: -14% 0 0 auto;
+.photos .cap-top figcaption {
+    top: 0;
 }
-.photos figure:nth-child(2) img {
-    width: 100%;
-    aspect-ratio: 3 / 2;
+.photos .cap-bottom figcaption {
+    bottom: 0;
 }
-.photos figure:nth-child(2) figcaption {
-    height: 0;
-    margin-left: auto;
-    padding-top: 20px;
-}
-/* 3枚目：少し内側。キャプションは右下 */
-.photos figure:nth-child(3) {
-    align-items: flex-end;
-    margin-left: 7.3%;
-}
-.photos figure:nth-child(3) img {
-    width: 33.4%;
-    aspect-ratio: 3 / 4;
+@media (max-width: 1100px) { /* 横に置く幅がないので、写真の下に */
+    .photos .cap-top figcaption, .photos .cap-bottom figcaption {
+        position: static;
+        width: auto;
+        margin: 15px 0 0;
+    }
 }
 
 /* .right {
@@ -258,24 +254,17 @@ figure.box svg {
     .photos {
         margin: 40px 0 60px;
     }
-    .photos figure, .photos figure:nth-child(2) {
-        display: block;
-        width: auto;
-        margin: 0 0 40px;
-    }
-    .photos figcaption, .photos figure:nth-child(2) figcaption {
-        height: auto;
-        margin: 0;
-        padding-top: 10px;
-    }
-    .photos figure:nth-child(1) img {
+    .photos figure {
         width: 72%;
+        margin: 40px 0 0;
     }
-    .photos figure:nth-child(3) {
-        margin: 0 0 0 40%;
+    .photos figure:nth-child(even) {
+        margin-left: auto;
     }
-    .photos figure:nth-child(3) img {
-        width: 100%;
+    .photos figcaption, .photos .cap-top figcaption, .photos .cap-bottom figcaption {
+        position: static;
+        width: auto;
+        margin: 10px 0 0;
     }
 
 }

@@ -6,6 +6,8 @@
     <title>weather + | PARERGO™</title>
     <link rel="stylesheet" href="../css/sanitize.css">
     <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/quick-guide.css">
+    <script type="module" src="../js/quick-guide.js"></script>
     <script>
         var element = document.createElement('link')
         element.setAttribute('rel', 'stylesheet')
@@ -38,30 +40,38 @@
         </header>
         <div class="wrapper2">
 
-            <h2>PARERGO™ weather +</h2>
+            <h2>
+                PARERGO™ weather +
+                <a class="guide-open" href="manual/quick-guide-jp.pdf" data-en="manual/quick-guide-en.pdf" aria-label="クイックガイドを開く | open the quick guide"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M1 1H18L25 8V31H1ZM18 1V8H25M6 14H20M6 19H20M6 24H15"/></svg></a>
+            </h2>
             <p>
                 気象庁のデータから、天気と気温を表示する時計です。<br>
                 A clock that shows the weather and temperature from Japan Meteorological Agency data.
             </p>
 
-            <!-- 写真とキャプション。1枚目は縦長（2:3）、2枚目は横長（3:2）、3枚目は縦長（3:4）。
-                 替えるときは img/products/ に画像を置いて src を書き換える。比が違う写真は中央で切り抜かれる -->
+            <!-- 写真とキャプション。写真は切り抜かれず、元の縦横比のまま出る。
+                 --w  写真の幅        （本文の幅に対する %）
+                 --x  左からの位置    （同じ。--w と足して 100% まで）
+                 --up 上に引き上げる量（同じ。大きくすると、前の写真と横に並ぶ）
+                 キャプションは写真の下。class="cap-top" で右上、class="cap-bottom" で右下に付く。
+                 足すときは figure の始めから終わりまでを写して、src と数字を直す。
+                 スマホでは数字を使わず、左、右、左…と自動で並ぶ -->
             <div class="photos">
-                <figure>
+                <figure class="cap-top" style="--w: 37%; --x: 0%; --up: 0%">
                     <img src="../img/products/weather-plus-1.jpg" alt="朝昼晩の天気を表示した ‘weather +’">
                     <figcaption>
                         つまみを回すと、画面が切り替わります。写真は、朝昼晩の天気、気温、降水確率の画面です。<br>
                         Turn the knob to change the screen. The photo shows the weather, temperature and chance of rain for morning, afternoon and evening.
                     </figcaption>
                 </figure>
-                <figure>
+                <figure style="--w: 44%; --x: 56%; --up: 36%">
                     <img src="../img/products/weather-plus-2.jpg" alt="雪の日の画面を表示した ‘weather +’">
                     <figcaption>
                         雪の日の画面。<br>
                         The screen on a snowy day.
                     </figcaption>
                 </figure>
-                <figure>
+                <figure class="cap-bottom" style="--w: 26%; --x: 8%; --up: 42%">
                     <img src="../img/products/weather-plus-3.jpg" alt="はんだ付けした基板の裏側">
                     <figcaption>
                         基板は、手ではんだ付けしています。<br>
