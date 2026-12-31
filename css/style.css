@@ -198,6 +198,27 @@ figure.box svg {
     }
 }
 
+/* 商品の説明の箇条書き（weather-plus の「商品について」） */
+.about h3 {
+    margin-top: 60px;
+}
+.about ul, .about ol {
+    margin: 20px 0;
+    padding-left: 1.5em;
+    text-align: left;
+}
+.about li {
+    list-style: "・";
+}
+.about ol li {
+    list-style: decimal;
+}
+@media (max-width: 700px) {
+    .about h3 {
+        margin-top: 40px;
+    }
+}
+
 /* 画面の動画（GIF）とキャプション（weather-plus の「ソフトウェアの更新」） */
 .screens {
     display: grid;
