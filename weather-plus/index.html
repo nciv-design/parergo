@@ -44,11 +44,30 @@
                 A clock that shows the weather and temperature from Japan Meteorological Agency data.
             </p>
 
-            <!-- 写真。替えるときは img/products/ に正方形の画像を置いて、src を書き換える -->
+            <!-- 写真とキャプション。1枚目は縦長（2:3）、2枚目は横長（3:2）、3枚目は縦長（3:4）。
+                 替えるときは img/products/ に画像を置いて src を書き換える。比が違う写真は中央で切り抜かれる -->
             <div class="photos">
-                <img src="../img/products/weather-plus.jpg" alt="雪の日の画面を表示した ‘weather +’">
-                <img src="../img/products/weather-plus-2.jpg" alt="つまみを回して、朝・昼・夜の天気を表示しているところ">
-                <img src="../img/products/weather-plus-3.jpg" alt="手ではんだ付けした基板の裏側">
+                <figure>
+                    <img src="../img/products/weather-plus-1.jpg" alt="朝昼晩の天気を表示した ‘weather +’">
+                    <figcaption>
+                        つまみを回すと、画面が切り替わります。写真は、朝昼晩の天気、気温、降水確率の画面です。<br>
+                        Turn the knob to change the screen. The photo shows the weather, temperature and chance of rain for morning, afternoon and evening.
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="../img/products/weather-plus-2.jpg" alt="雪の日の画面を表示した ‘weather +’">
+                    <figcaption>
+                        雪の日の画面。<br>
+                        The screen on a snowy day.
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="../img/products/weather-plus-3.jpg" alt="はんだ付けした基板の裏側">
+                    <figcaption>
+                        基板は、手ではんだ付けしています。<br>
+                        The boards are soldered by hand.
+                    </figcaption>
+                </figure>
             </div>
 
             <div style="height: 4rem;"></div>
