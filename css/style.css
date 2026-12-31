@@ -214,7 +214,8 @@ figure.box svg {
 }
 .card-links {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
+    gap: 40px;
 }
 .card-links a, .card-links button {
     display: inline-flex;
