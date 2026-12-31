@@ -42,8 +42,13 @@
 
             <h2>
                 PARERGO™ ‘toggle’
-                <a class="guide-open" href="manual/quick-guide-jp.pdf" data-en="manual/quick-guide-en.pdf" aria-label="クイックガイドを開く | open the quick guide"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M1 1H18L25 8V31H1ZM18 1V8H25M6 14H20M6 19H20M6 24H15"/></svg></a>
+                <a class="guide-open" href="#manuals" title="取扱説明書 | manual" aria-label="取扱説明書を見る | see the manuals"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M1 1H18L25 8V31H1ZM18 1V8H25M6 14H20M6 19H20M6 24H15"/></svg></a>
             </h2>
+            <!-- アイコンを押すと並ぶ取説。足すときは <li> を1行足す。data-fold は、4つ折りで開く A5 の PDF にだけ付ける -->
+            <ul class="manuals" id="manuals">
+                <li><a href="manual/quick-guide-jp.pdf" data-fold>クイックガイド<br>quick guide<br>日本語 | JP</a></li>
+                <li><a href="manual/quick-guide-en.pdf" data-fold>クイックガイド<br>quick guide<br>英語 | EN</a></li>
+            </ul>
             <p>
                 トグルスイッチで点灯する、電球色のライトユニットです（秋月の基板版）。<br>
                 A warm white light unit with a toggle switch (Akizuki board ver.).
@@ -79,13 +84,6 @@
                     </figcaption>
                 </figure>
             </div>
-
-            <div style="height: 4rem;"></div>
-            <h2>取扱説明書 | manual</h2>
-            <p>
-                <a href="manual/quick-guide-jp.pdf">☞ クイックガイド（日本語、PDF） | quick guide (Japanese, PDF)</a><br>
-                <a href="manual/quick-guide-en.pdf">☞ クイックガイド（英語、PDF） | quick guide (English, PDF)</a>
-            </p>
 
             <div style="height: 4rem;"></div>
             <h2>ケーブルと電源 | cable and power</h2>

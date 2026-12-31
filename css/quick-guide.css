@@ -1,4 +1,13 @@
-/* 商品名の右のアイコンと、開くクイックガイド。動きは js/quick-guide.js */
+/* 商品名の右のアイコンと、並んで出る取説、開くクイックガイド。動きは js/quick-guide.js */
+.manuals {
+    display: none;
+    margin: 20px 0;
+    padding: 0;
+    text-align: left;
+}
+.manuals:target { /* JavaScript が動かないとき、アイコンを押すと出る */
+    display: block;
+}
 .guide-open {
     display: inline-block;
     margin: -8px 0 -8px .3em;
@@ -51,6 +60,76 @@
     overflow: auto;
     overscroll-behavior: contain;
 }
+.qg:not(.guide) .qg-stage {
+    visibility: hidden;
+}
+
+/* 取説の一覧。--pw はプレビューの幅（px） */
+.qg-list {
+    --pw: 220;
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    padding: 64px 5%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: safe center;
+    gap: 40px 60px;
+    overflow: auto;
+    transition: opacity .3s;
+}
+.qg.guide .qg-list {
+    opacity: 0;
+    pointer-events: none;
+}
+.qg.folding .qg-list {
+    opacity: 1;
+}
+.qg-card {
+    width: calc(var(--pw) * 1px);
+    color: black;
+    font-size: 0.8125em;
+    line-height: 1.8;
+    text-align: left;
+    text-decoration: none;
+    mix-blend-mode: normal;
+}
+.qg-card.picked .qg-paper {
+    visibility: hidden;
+}
+.qg-paper {
+    display: block;
+    position: relative;
+    box-sizing: border-box;
+    aspect-ratio: 74 / 105;
+    overflow: hidden;
+    background: white;
+    border: 1px solid black;
+}
+.qg-paper iframe {
+    width: 390px;
+    height: 554px;
+    border: 0;
+    transform: scale(calc(var(--pw) / 390));
+    transform-origin: 0 0;
+    pointer-events: none;
+}
+.qg-label {
+    display: block;
+    margin-top: 12px;
+    opacity: 0;
+    transition: opacity .3s;
+}
+.qg.on .qg-label {
+    opacity: 1;
+    transition-delay: .4s;
+}
+.qg-card:hover .qg-label, .qg-card:focus-visible .qg-label {
+    text-decoration: underline;
+    text-underline-offset: .3em;
+}
+
 /* 紙。幅は開いた大きさ（A5 の比） */
 .qg-sheet {
     --w: min(90vw, (100dvh - 156px) * 148 / 210);
@@ -77,7 +156,12 @@
 .qg-col:nth-child(2) { left: 50%; transform-origin: 0 50%; }
 .qg-top, .qg-bottom { left: 0; width: 100%; height: 50%; }
 .qg-bottom { top: 50%; transform-origin: 50% 0; }
-.qg canvas {
+.qg-paper canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.qg-turn canvas {
     position: absolute;
     inset: 0;
     box-sizing: border-box;
@@ -89,9 +173,9 @@
     -webkit-backface-visibility: hidden;
     transition: border-color .3s;
 }
-.qg canvas.back { transform: rotateY(180deg); }
+.qg-turn canvas.back { transform: rotateY(180deg); }
 
-/* 段階：0 アイコンの所、1 たたんだ表紙、2 横に開く、3 縦に開く */
+/* 段階：0 プレビューの所、1 たたんだ表紙、2 横に開く、3 縦に開く */
 .qg[data-step="0"] .qg-sheet { transform: translate(var(--ix), var(--iy)) scale(var(--is)); }
 .qg[data-step="1"] .qg-sheet { transform: translate(25%, 25%); }
 .qg[data-step="2"] .qg-sheet { transform: translate(0, 25%); }
@@ -99,7 +183,7 @@
 .qg:not([data-step="3"]) .qg-bottom { transform: rotateX(-179.95deg); }
 .qg.back .qg-turn { transform: rotateY(180deg); }
 /* 開ききったら、折り目の線を消して外側の線だけにする */
-.qg[data-step="3"] canvas { border-color: transparent; transition-delay: var(--move); }
+.qg[data-step="3"] .qg-turn canvas { border-color: transparent; transition-delay: var(--move); }
 .qg-turn::after {
     content: "";
     position: absolute;
@@ -157,6 +241,10 @@
 
 @media (max-width: 700px) {
     .qg-bar { gap: 20px; }
+    .qg-list {
+        --pw: 140;
+        gap: 30px 28px;
+    }
 }
 @media (prefers-reduced-motion: reduce) {
     .qg { --move: 0s; }
