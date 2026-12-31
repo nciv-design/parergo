@@ -27,6 +27,8 @@ header h1 {
     margin: 21px 0;
     font-size: 2em;
     font-weight: bold;
+    /* 字間は、パッケージの帯のロゴと同じ割合。画面の幅で変えない */
+    letter-spacing: .2em;
     line-height: 1.8rem;
 }
 header a {
