@@ -194,22 +194,27 @@ figure.box svg {
     }
 }
 
-/* 商品のカード（weather-plus / toggle）。「manual」を押すと取説の一覧が出る */
+/* 商品のカード（weather-plus / toggle）。大きさの比は、基板やショップカードと同じ 72:47。
+   「manual」を押すと取説の一覧が出る */
 .card {
     box-sizing: border-box;
-    max-width: 720px;
-    padding: 48px 56px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 580px;
+    max-width: 100%;
+    aspect-ratio: 72 / 47;
+    margin-left: auto;
+    padding: 44px;
     border: 1px solid black;
 }
-.card p {
-    margin: 28px 0 0;
+.card h2, .card p {
+    margin: 0;
     text-align: left;
 }
 .card-links {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px 64px;
-    margin-top: 40px;
+    justify-content: space-between;
 }
 .card-links a, .card-links button {
     display: inline-flex;
@@ -239,11 +244,12 @@ figure.box svg {
 }
 @media (max-width: 700px) {
     .card {
-        padding: 28px 24px 20px;
+        padding: 20px;
+        font-size: 12px;
+        line-height: 1.6;
     }
-    .card-links {
-        gap: 8px 32px;
-        margin-top: 24px;
+    .card-links a, .card-links button {
+        margin-bottom: -8px;
     }
 }
 .manuals {
